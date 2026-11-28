@@ -269,10 +269,93 @@ def chat(messages, cfg=None, timeout=None):
             "model": p.get("model"), "usage": usage}
 
 
+def _bloc_temps():
+    """La date et l'heure réelles, pour que le modèle ne les invente jamais."""
+    import datetime
+    jours = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+    mois = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
+            "août", "septembre", "octobre", "novembre", "décembre"]
+    n = datetime.datetime.now()
+    return ("REPÈRE TEMPOREL — à utiliser pour toute question de date, d'âge, "
+            "d'ancienneté ou de « cette année ».\n"
+            "Nous sommes le %s %d %s %d, il est %02d:%02d (heure de Korhogo, "
+            "Côte d'Ivoire, UTC+0).\n"
+            "Ta mémoire d'entraînement s'arrête avant cette date : pour tout ce qui "
+            "a pu changer depuis (actualité, prix, dirigeants, records, sorties), "
+            "dis-le et appuie-toi sur la recherche web fournie plutôt que d'inventer.\n"
+            "N'invente JAMAIS une date : si tu ne sais pas, tu réponds que tu vas "
+            "vérifier." % (jours[n.weekday()], n.day, mois[n.month - 1], n.year,
+                           n.hour, n.minute))
+
+
+_ACTU = __import__("re").compile(
+    r"\b(actualit|aujourd|maintenant|r[ée]cemment|cette ann[ée]e|ce mois|"
+    r"nouveau|nouvelle|dernier|derni[èe]re|prix|cours|tarif|co[ûu]t|"
+    r"pr[ée]sident|gouvernement|[ée]lection|population|classement|record|"
+    r"sorti|sortie|version|2025|2026|2027)\b", __import__("re").I)
+
+
+def infos_fraiches(question, max_pages=2):
+    """Cherche sur le web et lit les meilleures pages pour une question d'actualité."""
+    try:
+        import web_search
+        resultats = web_search.search(question, max_results=4) or []
+        if not resultats:
+            return ""
+        blocs = []
+        for r in resultats[:max_pages]:
+            try:
+                texte = web_search.read_page(r["url"], timeout=12) or ""
+            except Exception:
+                texte = ""
+            extrait = (texte or r.get("snippet") or "")[:1200]
+            if extrait.strip():
+                blocs.append("Source : %s\n%s" % (r["url"], extrait))
+        if not blocs:
+            return ""
+        return ("INFORMATIONS FRAÎCHES, lues à l'instant sur le web (%s). "
+                "Elles passent avant ta mémoire d'entraînement :\n\n%s"
+                % (_aujourd_hui(), "\n---\n".join(blocs)))
+    except Exception:
+        return ""
+
+
+def _aujourd_hui():
+    import datetime
+    return datetime.date.today().strftime("%d/%m/%Y")
+
+
+def a_besoin_d_actualite(question):
+    """Vrai si la question porte sur quelque chose qui a pu changer."""
+    return bool(_ACTU.search(question or ""))
+
+
+def cfg_gratuit(modele=None):
+    """Configuration visant un modèle gratuit, sans toucher à la clé."""
+    cfg = load_config()
+    cfg = dict(cfg)
+    cfg["model"] = modele or (os.environ.get("MON_IA_MODELE_GRATUIT") or
+                              "nvidia/nemotron-3.5-lightning:free")
+    return cfg
+
+
+def modele_gratuit_disponible():
+    """Teste si le quota gratuit du jour n'est pas épuisé."""
+    try:
+        res = chat([{"role": "user", "content": "OK"}], cfg=cfg_gratuit(), timeout=25)
+        if res.get("ok"):
+            return True
+        err = (res.get("error") or "").lower()
+        return False if "free-models-per-day" in err else None
+    except Exception:
+        return None
+
+
 def build_messages(question, history=None, cfg=None):
-    """Assemble le contexte : personnalité + derniers échanges + question."""
+    """Assemble le contexte : personnalité + date du jour + échanges + question."""
     cfg = cfg or load_config()
-    msgs = [{"role": "system", "content": cfg.get("personnalite") or DEFAULT_CONFIG["personnalite"]}]
+    socle = (cfg.get("personnalite") or DEFAULT_CONFIG["personnalite"])
+    msgs = [{"role": "system", "content": socle + "\n\n" + _bloc_temps()}]
     for role, text, *_ in (history or [])[-12:]:
         if not text:
             continue

@@ -37,17 +37,18 @@ CURRICULUM = os.path.join(DATA_DIR, "curriculum.txt")
 
 # Modèles gratuits, essayés dans l'ordre (le premier qui répond gagne)
 FREE_MODELS = [
-    "nvidia/nemotron-3.5-lightning:free",
-    "baidu/ernie-5.5-flash-preview:free",
-    "google/gemma-4-31b-it:free",
-    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "nvidia/nemotron-3.5-lightning:free",                    # NVIDIA — rapide
+    "nvidia/nemotron-3.5-super-vl:free",                     # NVIDIA — gros contexte
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",    # NVIDIA — raisonnement
+    "baidu/ernie-5.5-flash-preview:free",                    # secours chinois
+    "google/gemma-4-31b-it:free",                            # secours (quota souvent)
 ]
 
 DEFAULTS = {
     "actif": True,
     "modele": "",              # vide = liste FREE_MODELS
-    "max_par_heure": 40,       # budget de requêtes gratuites
-    "intervalle": 20,          # secondes entre deux questions
+    "max_par_heure": 12,       # budget de requêtes gratuites
+    "intervalle": 30,          # secondes entre deux questions
     "max_sujets": 2000,
 }
 

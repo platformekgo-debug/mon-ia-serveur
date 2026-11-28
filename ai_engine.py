@@ -7,6 +7,7 @@ réponses dynamiques (heure/date/nom), persistance du modèle.
 
 import json
 import os
+import time
 import re
 import random
 import unicodedata
@@ -1509,7 +1510,24 @@ class ChatAI:
             msgs = llm_bridge.build_messages(message, history, cfg)
             if system_extra:
                 msgs[0]["content"] = msgs[0]["content"] + "\n\n" + system_extra
-            res = llm_bridge.chat(msgs, cfg=cfg)
+            # question d'actualité : on va lire le web AVANT de répondre
+            if llm_bridge.a_besoin_d_actualite(message):
+                self._mark("recherche fraîche", "lecture du web")
+                frais = llm_bridge.infos_fraiches(message)
+                if frais:
+                    msgs[0]["content"] = msgs[0]["content"] + "\n\n" + frais
+            # priorité au gratuit : NVIDIA d'abord, puis payant si le quota est épuisé
+            gratuit = None
+            if os.environ.get("MON_IA_GRATUIT_D_ABORD", "1") == "1":
+                cfg_g = llm_bridge.cfg_gratuit()
+                essai = llm_bridge.chat(msgs, cfg=cfg_g)
+                if essai.get("ok"):
+                    gratuit = essai
+                else:
+                    err = (essai.get("error") or "").lower()
+                    if "free-models-per-day" in err:
+                        self.memory["quota_gratuit_epuise"] = time.strftime("%Y-%m-%d")
+            res = gratuit if gratuit else llm_bridge.chat(msgs, cfg=cfg)
         except Exception as e:
             return None
         if not res.get("ok"):
@@ -1534,9 +1552,11 @@ class ChatAI:
         self.memory["llm_panne"] = 0
         self._judge_topic(message)
         self._save_memory()
+        modele = str(res.get("model") or "")
+        etiquette = ("grand modèle gratuit · " if ":free" in modele
+                     else "grand modèle · ") + modele
         return {"reply": res["reply"], "intent": "grand_modele", "confidence": 0.97,
-                "source": f"{res.get('provider')} · {res.get('model')}",
-                "usage": res.get("usage")}
+                "source": etiquette, "usage": res.get("usage")}
 
     def _llm_context(self):
         """Ce que le grand modèle doit savoir de la mémoire locale."""

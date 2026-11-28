@@ -169,6 +169,23 @@ class Handler(SimpleHTTPRequestHandler):
                 return
             if not self._cookie_ok():
                 return self._ask_code(parsed)
+        if path == "/api/gratuit":
+            import llm_bridge as _lb
+            epuise = None
+            try:
+                epuise = _lb.modele_gratuit_disponible() is False
+            except Exception:
+                epuise = None
+            return self._json({
+                "modele": os.environ.get("MON_IA_MODELE_GRATUIT",
+                                         "nvidia/nemotron-3.5-lightning:free"),
+                "quota_epuise": epuise,
+                "gemini_disponible": bool(os.environ.get("MON_IA_GEMINI_KEY")),
+                "conseil": ("Le quota quotidien des modèles gratuits est épuisé. "
+                            "Deux solutions : attendre demain, ou ajouter 10 $ de crédit "
+                            "pour 1000 requêtes gratuites par jour, ou mettre une clé "
+                            "Google AI Studio."),
+            })
         if path == "/api/sauvegarde":
             etat = dict(sauvegarde_github.ETAT)
             etat["configuree"] = sauvegarde_github.actif()

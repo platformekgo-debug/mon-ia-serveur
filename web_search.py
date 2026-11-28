@@ -172,6 +172,9 @@ def search(query: str, max_results: int = 5):
         if blocked:
             # bloqué sur les deux variantes → pause de sécurité
             _DDG_STATE["cooldown_until"] = time.time() + _DDG_COOLDOWN
+    if not results:
+        # DuckDuckGo muet ou bloqué : les actualités prennent le relais
+        results = news_rss(query, max_results=max_results)
     if results:
         if len(_SEARCH_CACHE) > 300:
             _SEARCH_CACHE.clear()
@@ -438,3 +441,46 @@ def weather(city: str):
                      + (f" (risque de pluie {rain} %)" if rain not in (None, "") else ""))
     return {"answer": "\n".join(lines), "title": f"wttr.in — {name}",
             "url": "https://wttr.in/" + urllib.parse.quote(city)}
+
+# ---------------------------------------------------------------------------
+# Secours : Google Actualités (RSS). Aucune clé, aucune limite connue.
+# Utilisé quand DuckDuckGo nous bloque (page « anomaly »).
+# ---------------------------------------------------------------------------
+_NEWS_CACHE = {}
+
+
+def news_rss(query: str, max_results: int = 5, langue: str = "fr"):
+    """Dernières actualités pour une requête → [{title, url, snippet, date}]."""
+    import xml.etree.ElementTree as ET
+    query = (query or "").strip()
+    if not query:
+        return []
+    cle = (query.lower(), langue)
+    maintenant = time.time()
+    if cle in _NEWS_CACHE and maintenant - _NEWS_CACHE[cle][0] < 900:
+        return _NEWS_CACHE[cle][1][:max_results]
+    if langue == "fr":
+        url = ("https://news.google.com/rss/search?q=%s&hl=fr&gl=FR&ceid=FR:fr"
+               % urllib.parse.quote(query))
+    else:
+        url = ("https://news.google.com/rss/search?q=%s&hl=en-US&gl=US&ceid=US:en"
+               % urllib.parse.quote(query))
+    try:
+        page = _fetch(url, timeout=15)
+        racine = ET.fromstring(page)
+    except Exception:
+        return []
+    sorties = []
+    for item in racine.iter("item"):
+        titre = (item.findtext("title") or "").strip()
+        lien = (item.findtext("link") or "").strip()
+        date = (item.findtext("pubDate") or "").strip()
+        resume = (item.findtext("description") or "").strip()
+        resume = re.sub(r"<[^>]+>", " ", resume)
+        resume = re.sub(r"\s+", " ", resume)[:300]
+        if titre and lien:
+            sorties.append({"title": titre, "url": lien,
+                            "snippet": (resume or titre)[:300], "date": date})
+    if sorties:
+        _NEWS_CACHE[cle] = (maintenant, sorties)
+    return sorties[:max_results]
