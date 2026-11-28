@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon IA</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; }
+  body {
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    background:#212121; color:#ececec;
+    display:flex; flex-direction:column;
+  }
+  /* ---------- En-tête ---------- */
+  header {
+    height:52px; flex:none;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 16px; background:#212121;
+    position:sticky; top:0; z-index:10;
+  }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:600; font-size:15.5px; }
+  .brand .logo {
+    width:30px; height:30px; border-radius:8px;
+    background:linear-gradient(135deg,#7c6cff,#46e0c8);
+    display:flex; align-items:center; justify-content:center; font-size:16px;
+  }
+  .icon-btn {
+    width:36px; height:36px; border-radius:10px; border:none; cursor:pointer;
+    background:transparent; color:#b4b4b4; font-size:17px;
+    display:flex; align-items:center; justify-content:center; transition:.15s;
+  }
+  .icon-btn:hover { background:#2f2f2f; color:#ececec; }
+
+  /* ---------- Zone de messages ---------- */
+  main {
+    flex:1; overflow-y:auto; scroll-behavior:smooth;
+  }
+  .thread { max-width:768px; margin:0 auto; padding:24px 16px 8px; }
+
+  .empty {
+    height:100%; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:14px; text-align:center;
+  }
+  .empty .big {
+    width:56px; height:56px; border-radius:14px;
+    background:linear-gradient(135deg,#7c6cff,#46e0c8);
+    display:flex; align-items:center; justify-content:center; font-size:30px;
+  }
+  .empty h1 { font-size:26px; font-weight:600; color:#ececec; }
+  .empty p { font-size:14px; color:#8f8f8f; }
+
+  .row { display:flex; gap:14px; margin-bottom:26px; animation:in .18s ease; }
+  @keyframes in { from { opacity:0; transform:translateY(6px);} to { opacity:1; transform:none;} }
+  .row.user { justify-content:flex-end; }
+  .row.bot  { justify-content:flex-start; }
+
+  .avatar {
+    flex:none; width:30px; height:30px; border-radius:50%;
+    background:linear-gradient(135deg,#7c6cff,#46e0c8);
+    display:flex; align-items:center; justify-content:center; font-size:15px;
+    margin-top:2px;
+  }
+  .bubble {
+    max-width:82%; padding:11px 18px; border-radius:24px;
+    font-size:15.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word;
+  }
+  .row.user .bubble { background:#303030; color:#ececec; }
+  .row.bot  .bubble { background:transparent; color:#ececec; padding:2px 0 0; max-width:100%; }
+  .src { display:block; margin-top:8px; font-size:12px; color:#8f8f8f; }
+
+  /* ---------- Indicateur ---------- */
+  .typing { display:flex; align-items:center; gap:10px; padding:6px 0; }
+  .dots { display:flex; gap:5px; }
+  .dots span {
+    width:7px; height:7px; border-radius:50%; background:#8f8f8f;
+    animation:blink 1.2s infinite;
+  }
+  .dots span:nth-child(2){ animation-delay:.2s; }
+  .dots span:nth-child(3){ animation-delay:.4s; }
+  @keyframes blink { 0%,80%,100%{opacity:.25;} 40%{opacity:1;} }
+  .hint { font-size:13px; color:#8f8f8f; }
+
+  /* ---------- Saisie ---------- */
+  footer { flex:none; padding:8px 16px 18px; background:#212121; }
+  .inputbar {
+    max-width:768px; margin:0 auto;
+    display:flex; align-items:flex-end; gap:8px;
+    background:#303030; border:1px solid rgba(255,255,255,.14);
+    border-radius:28px; padding:10px 10px 10px 22px;
+    transition:border-color .15s;
+  }
+  .inputbar:focus-within { border-color:rgba(255,255,255,.3); }
+  textarea {
+    flex:1; border:none; outline:none; background:transparent; color:#ececec;
+    font-family:inherit; font-size:15.5px; line-height:1.5;
+    resize:none; max-height:180px; padding:6px 0;
+  }
+  textarea::placeholder { color:#8f8f8f; }
+  #send {
+    flex:none; width:36px; height:36px; border-radius:50%; border:none; cursor:pointer;
+    background:rgba(255,255,255,.15); color:#8f8f8f;
+    display:flex; align-items:center; justify-content:center; transition:.15s;
+  }
+  #send.ready { background:#ececec; color:#212121; }
+  #send.ready:hover { background:#fff; }
+  #send:disabled { cursor:default; opacity:.6; }
+
+  main::-webkit-scrollbar { width:8px; }
+  main::-webkit-scrollbar-thumb { background:#444; border-radius:8px; }
+.tab { background:#22232a; color:#c9c9cf; border:1px solid rgba(255,255,255,.12);
+        padding:8px 14px; border-radius:10px; cursor:pointer; font-size:13.5px; }
+.tab.on { background:#2f6df6; color:#fff; border-color:#2f6df6; font-weight:600; }
+.btn-prim { padding:11px 18px; border-radius:10px; border:0; cursor:pointer;
+            background:#2f6df6; color:#fff; font-weight:600; }
+.btn-sec { padding:11px 16px; border-radius:10px; cursor:pointer;
+           background:#2a2b31; color:#e8e8ea; border:1px solid rgba(255,255,255,.16); }
+.carte { background:#22232a; border:1px solid rgba(255,255,255,.10); border-radius:12px; padding:12px; }
+.carte .n { font-size:22px; font-weight:700; }
+.carte .l { font-size:12px; opacity:.62; margin-top:2px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand"><div class="logo">🤖</div>Mon IA
+    <span id="ver" title="Version de l'application" style="font-size:11px;font-weight:400;
+          opacity:.55;margin-left:6px;cursor:pointer">v3</span></div>
+  <button class="icon-btn" id="settings" title="Réglages du cerveau">⚙️</button>
+  <button class="icon-btn" id="clear" title="Nouvelle conversation">🗑</button>
+</header>
+
+<div id="cfg-panel" style="display:none;position:fixed;inset:0;z-index:50;
+     background:rgba(0,0,0,.65);backdrop-filter:blur(6px);padding:16px;overflow:auto">
+  <div style="max-width:760px;margin:24px auto;background:#1b1c21;border:1px solid rgba(255,255,255,.12);
+              border-radius:16px;color:#e8e8ea;font-size:14.5px;line-height:1.6">
+
+    <div style="display:flex;justify-content:space-between;align-items:center;
+                padding:18px 22px;border-bottom:1px solid rgba(255,255,255,.10)">
+      <strong style="font-size:16px">⚙️ Tableau de bord</strong>
+      <button id="cfg-close" style="background:none;border:0;color:#aaa;font-size:20px;cursor:pointer">✕</button>
+    </div>
+
+    <div id="tabs" style="display:flex;gap:4px;padding:12px 18px 0;flex-wrap:wrap">
+      <button class="tab" data-tab="cerveau">🧠 Cerveau</button>
+      <button class="tab" data-tab="entrainement">📚 Entraînement</button>
+      <button class="tab" data-tab="web">🔎 Recherche</button>
+      <button class="tab" data-tab="stats">📊 Statistiques</button>
+    </div>
+
+    <div style="padding:18px 22px 24px">
+      <!-- CERVEAU -->
+      <section data-sec="cerveau">
+        <p style="opacity:.7;margin-top:0">Sans clé, l'IA répond avec son cerveau local
+          (rapide, hors ligne, mémoire maison). Avec une clé, elle parle comme DeepSeek
+          tout en gardant ses outils.</p>
+        <label style="display:block;margin:14px 0 6px;opacity:.85">Fournisseur</label>
+        <select id="cfg-provider" style="width:100%;padding:11px;border-radius:10px;
+                background:#15161a;color:#e8e8ea;border:1px solid rgba(255,255,255,.16)"></select>
+        <label style="display:block;margin:14px 0 6px;opacity:.85">Clé d'API</label>
+        <input id="cfg-key" type="password" placeholder="collez votre clé ici"
+               style="width:100%;padding:11px;border-radius:10px;box-sizing:border-box;
+                      background:#15161a;color:#e8e8ea;border:1px solid rgba(255,255,255,.16)">
+        <div id="cfg-help" style="font-size:12.5px;opacity:.6;margin:6px 0 0"></div>
+        <label style="display:block;margin:14px 0 6px;opacity:.85">Modèle (facultatif)</label>
+        <input id="cfg-model" type="text" placeholder="laisser vide = modèle recommandé"
+               style="width:100%;padding:11px;border-radius:10px;box-sizing:border-box;
+                      background:#15161a;color:#e8e8ea;border:1px solid rgba(255,255,255,.16)">
+        <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+          <button id="cfg-save" class="btn-prim">Enregistrer</button>
+          <button id="cfg-test" class="btn-sec">Tester</button>
+          <button id="cfg-off" class="btn-sec">Mode local</button>
+        </div>
+        <div id="cfg-msg" style="margin-top:12px;font-size:13.5px;min-height:18px"></div>
+      </section>
+
+      <!-- ENTRAINEMENT -->
+      <section data-sec="entrainement" style="display:none">
+        <p style="margin-top:0;opacity:.75">Elle apprend <b>gratuitement</b>, en continu,
+          avec les modèles <code>:free</code> de votre clé. Aucun crédit consommé.</p>
+        <div id="tr-etat" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+             gap:10px;margin:14px 0"></div>
+        <label style="display:block;margin:10px 0 6px;opacity:.85">
+          Budget : <span id="tr-budget-val">40</span> questions gratuites / heure</label>
+        <input id="tr-budget" type="range" min="5" max="200" step="5" value="40" style="width:100%">
+        <label style="display:block;margin:10px 0 6px;opacity:.85">
+          Rythme : une question toutes les <span id="tr-int-val">20</span> s</label>
+        <input id="tr-int" type="range" min="5" max="120" step="5" value="20" style="width:100%">
+        <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+          <button id="tr-toggle" class="btn-prim">Mettre en pause</button>
+          <button id="tr-refresh" class="btn-sec">Rafraîchir</button>
+        </div>
+        <div id="tr-log" style="margin-top:16px;font-size:13px;opacity:.85"></div>
+      </section>
+
+      <!-- RECHERCHE -->
+      <section data-sec="web" style="display:none">
+        <div id="web-etat" style="margin-bottom:14px"></div>
+        <p style="opacity:.75">Ordre d'utilisation pour une question de chiffre :</p>
+        <ol style="opacity:.8;padding-left:20px;margin:8px 0">
+          <li>Cache frais (moins de 6 h)</li>
+          <li>DuckDuckGo (Lite → HTML → Instant Answer)</li>
+          <li>Lecture des pages, extraction du chiffre par le grand modèle</li>
+          <li>Secours Wikipédia si DuckDuckGo bloque</li>
+          <li>Mémoire du modèle, avec avertissement, en dernier recours</li>
+        </ol>
+        <div style="display:flex;gap:10px;margin-top:12px">
+          <button id="web-refresh" class="btn-sec">Rafraîchir l'état</button>
+        </div>
+      </section>
+
+      <!-- STATISTIQUES -->
+      <section data-sec="stats" style="display:none">
+        <div id="st-cartes" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+             gap:10px"></div>
+        <div id="st-detail" style="margin-top:16px;font-size:13.5px;opacity:.85"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+  <div class="thread" id="thread">
+    <div class="empty" id="empty">
+      <div class="big">🤖</div>
+      <h1>Comment puis-je vous aider ?</h1>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="inputbar">
+    <textarea id="msg" rows="1" placeholder="Discutez avec mon IA…"></textarea>
+    <button id="send" title="Envoyer">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</footer>
+
+<script>
+const main = document.getElementById('main');
+const thread = document.getElementById('thread');
+const empty = document.getElementById('empty');
+const input = document.getElementById('msg');
+const sendBtn = document.getElementById('send');
+const PLACEHOLDER = 'Discutez avec mon IA…';
+let busy = false;
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+// Adresse de l'application servie par le serveur (aperçu « Mon IA »)
+const LIVE_URL = 'https://8765-it8lo8i6uznxz1xgqmw5g.e2b.app/';
+const scroll = () => { main.scrollTop = main.scrollHeight; };
+
+function refreshSend(){
+  sendBtn.classList.toggle('ready', input.value.trim().length > 0 && !busy);
+}
+input.addEventListener('input', () => {
+  input.style.height = 'auto';
+  input.style.height = Math.min(input.scrollHeight, 180) + 'px';
+  refreshSend();
+});
+input.addEventListener('keydown', e => {
+  if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); send(); }
+});
+sendBtn.addEventListener('click', send);
+
+function addRow(who, text, link){
+  empty.style.display = 'none';
+  const row = document.createElement('div');
+  row.className = 'row ' + who;
+  if(who === 'bot'){
+    const av = document.createElement('div');
+    av.className = 'avatar'; av.textContent = '🤖';
+    row.appendChild(av);
+  }
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble';
+  if(link){
+    bubble.appendChild(document.createTextNode(text.replace(link, '')));
+    const a = document.createElement('a');
+    a.href = link; a.textContent = 'Ouvrir ' + link;
+    a.target = '_blank'; a.rel = 'noopener';
+    a.style.cssText = 'display:inline-block;margin-top:8px;color:#6cc7ff;word-break:break-all';
+    const br = document.createElement('div');
+    bubble.appendChild(br); bubble.appendChild(a);
+  }else{
+    bubble.textContent = text;
+  }
+  row.appendChild(bubble);
+  thread.appendChild(row);
+  scroll();
+  return bubble;
+}
+
+// Rendu léger du markdown : le grand modèle écrit en **gras**, `code`, listes…
+// On construit des nœuds DOM (jamais d'innerHTML depuis le modèle).
+function renderMarkdown(el, text){
+  el.textContent = '';
+  const blocks = String(text).split(/```/);
+  blocks.forEach((block, bi) => {
+    if(bi % 2 === 1){
+      const pre = document.createElement('pre');
+      pre.textContent = block.replace(/^[a-z]*\n/, '');
+      pre.style.cssText = 'margin:8px 0;padding:10px 12px;border-radius:10px;overflow:auto;' +
+        'background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12);' +
+        "font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.5";
+      el.appendChild(pre);
+      return;
+    }
+    block.split('\n').forEach(line => {
+      if(!line.trim()){ el.appendChild(document.createElement('br')); return; }
+      const p = document.createElement('div');
+      let content = line;
+      let prefix = '';
+      const m = line.match(/^\s*(?:[-*•]|\d+[.)])\s+(.*)$/);
+      if(m){ prefix = '• '; content = m[1]; p.style.margin = '3px 0 3px 6px'; }
+      const h = line.match(/^\s*#{1,6}\s+(.*)$/);
+      if(h){ content = h[1]; p.style.fontWeight = '600'; p.style.margin = '10px 0 4px'; }
+      if(prefix) p.appendChild(document.createTextNode(prefix));
+      // segments : **gras**, *italique*, `code`
+      const re = /(\*\*[^*]+\*\*|`[^`]+`|\*[^*\n]+\*)/g;
+      let last = 0, mm;
+      while((mm = re.exec(content)) !== null){
+        if(mm.index > last) p.appendChild(document.createTextNode(content.slice(last, mm.index)));
+        const tok = mm[0];
+        let node;
+        if(tok.startsWith('**')){ node = document.createElement('strong'); node.textContent = tok.slice(2, -2); }
+        else if(tok.startsWith('`')){
+          node = document.createElement('code');
+          node.textContent = tok.slice(1, -1);
+          node.style.cssText = 'background:rgba(255,255,255,.10);padding:1px 5px;border-radius:5px;font-size:.92em';
+        }
+        else { node = document.createElement('em'); node.textContent = tok.slice(1, -1); }
+        p.appendChild(node);
+        last = mm.index + tok.length;
+      }
+      if(last < content.length) p.appendChild(document.createTextNode(content.slice(last)));
+      el.appendChild(p);
+    });
+  });
+}
+
+function hasMarkdown(t){
+  return /\*\*|^#{1,6}\s|```|^\s*[-*]\s/m.test(String(t || ''));
+}
+
+function addTyping(label){
+  empty.style.display = 'none';
+  const row = document.createElement('div');
+  row.className = 'row bot';
+  const av = document.createElement('div');
+  av.className = 'avatar'; av.textContent = '🤖';
+  const wrap = document.createElement('div');
+  wrap.className = 'typing';
+  wrap.innerHTML = '<div class="dots"><span></span><span></span><span></span></div>';
+  if(label){
+    const h = document.createElement('span');
+    h.className = 'hint'; h.textContent = label;
+    wrap.appendChild(h);
+  }
+  row.appendChild(av); row.appendChild(wrap);
+  thread.appendChild(row);
+  scroll();
+  return { row, hint: wrap.querySelector('.hint') };
+}
+
+function typeOut(el, text){
+  return new Promise(resolve => {
+    if(text.length < 60){ el.textContent = text; scroll(); resolve(); return; }
+    let i = 0;
+    const step = Math.max(2, Math.ceil(text.length / 160));
+    const t = setInterval(() => {
+      i += step;
+      el.textContent = text.slice(0, i);
+      scroll();
+      if(i >= text.length){ clearInterval(t); resolve(); }
+    }, 16);
+  });
+}
+
+// --- Nouveaux outils : bac à sable Python et recherche multi-étapes ---
+function isResearch(t){
+  return /^(?:fais\s+(?:une\s+|des\s+)?recherches?|recherche\s+(?:approfondie|multi)|deep\s*research|enqu[eê]te)/i.test(t);
+}
+function isCodeTask(t){
+  return /\b(?:somme|moyenne|m[ée]diane|[ée]cart[- ]type|factorielle|fibonacci|nombres? premiers?|aire|p[ée]rim[è]tre|volume|int[ée]r[eê]ts?|pgcd|ppcm|conversion|converti[rs]?|probabilit[ée]|lancers?|table de multiplication|statistiques?|combien de (?:secondes|minutes|heures|jours|semaines|litres|grammes|kilom[èe]tres))\b/i.test(t)
+      || /^(?:[ée]cris?|code|programme|g[eé]n[eè]re|cr[eé]e)\b.*\b(?:programme|script|code)\b/i.test(t);
+}
+
+function addSteps(label){
+  const row = document.createElement('div');
+  row.className = 'row bot';
+  const av = document.createElement('div');
+  av.className = 'avatar'; av.textContent = '🔎';
+  const box = document.createElement('div');
+  box.className = 'bubble steps';
+  box.style.cssText = 'font-size:13.5px;opacity:.92;border:1px solid rgba(255,255,255,.12)';
+  const h = document.createElement('div');
+  h.textContent = label;
+  h.style.cssText = 'font-weight:600;margin-bottom:6px';
+  box.appendChild(h);
+  const list = document.createElement('div');
+  box.appendChild(list);
+  row.appendChild(av); row.appendChild(box);
+  thread.appendChild(row); scroll();
+  return {
+    add(txt){
+      const d = document.createElement('div');
+      d.textContent = '• ' + txt;
+      d.style.cssText = 'margin:2px 0;opacity:.85';
+      list.appendChild(d); scroll();
+    },
+    remove(){ row.remove(); }
+  };
+}
+
+function addCodeBlock(bubble, code){
+  const det = document.createElement('details');
+  det.style.cssText = 'margin-top:10px;font-size:13px';
+  const sum = document.createElement('summary');
+  sum.textContent = '🐍 Voir le programme exécuté (' + code.split('\n').length + ' lignes)';
+  sum.style.cssText = 'cursor:pointer;color:#6cc7ff';
+  const pre = document.createElement('pre');
+  pre.textContent = code;
+  pre.style.cssText = 'margin:8px 0 0;padding:10px 12px;border-radius:10px;overflow:auto;' +
+    'background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12);' +
+    "font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.5;" +
+    'white-space:pre;max-height:340px';
+  det.appendChild(sum); det.appendChild(pre);
+  bubble.appendChild(det);
+}
+
+// Recherche multi-étapes suivie en direct : on voit l'IA chercher, lire, relancer
+async function runResearch(text){
+  const steps = addSteps('Recherche multi-étapes en cours…');
+  const t0 = Date.now();
+  let snap = null;
+  while(Date.now() - t0 < 45000){
+    const first = !steps._seen;
+    snap = await timedFetch('/api/research?q=' + encodeURIComponent(text) + (first ? '&start=1' : ''), {method:'GET'}, 12000);
+    if(!snap || snap.error) break;
+    const seen = steps._seen || 0;
+    (snap.steps || []).slice(seen).forEach(s => steps.add(s.text));
+    steps._seen = (snap.steps || []).length;
+    if(snap.done) break;
+    await sleep(900);
+  }
+  return snap;
+}
+
+function isWebQuery(t){
+  return /^(?:cherche|recherche|trouve|google|web|internet)\b/i.test(t)
+      || /\b(?:météo|meteo|il fait quel temps|actualité)\b/i.test(t);
+}
+
+// Envoi avec reconnexion silencieuse (jamais de message « hors ligne »)
+// Un appel avec délai maximum ; renvoie le JSON ou null.
+async function timedFetch(url, opts, ms){
+  try{
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), ms);
+    const r = await fetch(url, Object.assign({signal: ctrl.signal, cache:'no-store'}, opts || {}));
+    clearTimeout(timer);
+    if(!r.ok) return null;
+    return await r.json();
+  }catch(e){ return null; }
+}
+
+async function callServer(text){
+  // 1) POST (le plus propre)
+  for(let i = 0; i < 2; i++){
+    const d = await timedFetch('/api/chat', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({message:text})
+    }, 25000);
+    if(d && d.reply !== undefined) return d;
+    await sleep(400);
+  }
+  // 2) GET : certains proxys (aperçu dans le navigateur) refusent les POST
+  for(let i = 0; i < 3; i++){
+    const d = await timedFetch('/api/chat?m=' + encodeURIComponent(text), {method:'GET'}, 20000);
+    if(d && d.reply !== undefined) return d;
+    await sleep(700);
+  }
+  // 3) dernier recours : expliquer clairement quoi faire
+  const ici = location.protocol;
+  if(ici === 'file:' || ici === 'blob:' || ici === 'data:'){
+    return {reply:"Vous regardez le fichier de l'interface, qui n'a pas accès à mon serveur. " +
+                  "Ouvrez l'application en direct : " + LIVE_URL,
+            intent:"erreur", confidence:0, link:LIVE_URL};
+  }
+  return {reply:"Mon serveur ne répond pas pour l'instant 😕 Il est peut-être en train de redémarrer " +
+                 "après une mise à jour. Renvoyez votre message dans quelques secondes.",
+          intent:"erreur", confidence:0};
+}
+
+async function send(){
+  const text = input.value.trim();
+  if(!text || busy) return;
+  busy = true;
+  input.value = '';
+  input.style.height = 'auto';
+  refreshSend();
+
+  addRow('user', text);
+  const research = isResearch(text);
+  const typing = addTyping(research ? 'Recherche multi-étapes…'
+                 : isCodeTask(text) ? 'J\'écris un programme Python…'
+                 : isWebQuery(text) ? 'Recherche en cours…' : null);
+
+  try{
+    let data;
+    if(research){
+      typing.row.remove();
+      const snap = await runResearch(text);
+      data = (snap && snap.result)
+        ? {reply: (snap.result.answer
+              ? '🔎 Recherche en ' + (snap.result.rounds || 1) + ' étape(s), ' +
+                (snap.result.sources || []).length + ' source(s).\n\n' + snap.result.answer
+              : "Je n'ai rien trouvé de solide. Essayez d'autres mots-clés."),
+           source: 'recherche multi-étapes',
+           intent: 'recherche_profonde'}
+        : await callServer(text);
+    }else{
+      data = await callServer(text);
+    }
+    typing.row.remove();
+    const bubble = addRow('bot', data.link ? data.reply : '', data.link);
+    if(!data.link){
+      if(hasMarkdown(data.reply)) renderMarkdown(bubble, data.reply);
+      else await typeOut(bubble, data.reply);
+    }
+    if(data.code) addCodeBlock(bubble, data.code);
+    const badges = [];
+    if(data.outil) badges.push('⚙️ ' + data.outil);
+    if(data.source && data.source !== data.outil) badges.push(data.source);
+    if(badges.length){
+      const s = document.createElement('span');
+      s.className = 'src'; s.textContent = badges.join('  ·  ');
+      bubble.appendChild(s);
+      scroll();
+    }
+  }catch(e){
+    typing.row.remove();
+  }
+  busy = false;
+  refreshSend();
+  input.focus();
+}
+
+// ---------- Version : preuve visible que la page est à jour ----------
+(async () => {
+  try{
+    const r = await fetch('/api/version', {cache:'no-store'});
+    const d = await r.json();
+    const el = document.getElementById('ver');
+    el.textContent = 'v' + d.version + ' · ' + d.build;
+    el.title = 'Outils : ' + (d.outils || []).join(', ');
+  }catch(e){ /* silencieux */ }
+})();
+
+// ---------- Réglages du cerveau (grand modèle) ----------
+const cfgPanel = document.getElementById('cfg-panel');
+const cfgMsg = document.getElementById('cfg-msg');
+let PROVIDERS = {};
+
+function showCfgMsg(txt, ok){
+  cfgMsg.textContent = txt;
+  cfgMsg.style.color = ok ? '#7ddc9a' : '#ff9b9b';
+}
+
+// ---------- onglets du tableau de bord ----------
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b === btn));
+    document.querySelectorAll('[data-sec]').forEach(sec => {
+      sec.style.display = (sec.dataset.sec === btn.dataset.tab) ? '' : 'none';
+    });
+    if(btn.dataset.tab === 'entrainement') loadTrainer();
+    if(btn.dataset.tab === 'web') loadWeb();
+    if(btn.dataset.tab === 'stats') loadStats();
+  });
+});
+
+function carte(n, l){
+  const d = document.createElement('div');
+  d.className = 'carte';
+  const a = document.createElement('div'); a.className = 'n'; a.textContent = n;
+  const b = document.createElement('div'); b.className = 'l'; b.textContent = l;
+  d.appendChild(a); d.appendChild(b);
+  return d;
+}
+
+async function loadTrainer(){
+  const box = document.getElementById('tr-etat');
+  try{
+    const d = await (await fetch('/api/trainer', {cache:'no-store'})).json();
+    box.innerHTML = '';
+    box.appendChild(carte(d.appris_total ?? 0, 'connaissances apprises'));
+    box.appendChild(carte(d.deja_connus ?? 0, 'déjà connues (évitées)'));
+    box.appendChild(carte((d.requetes_derniere_heure ?? 0) + '/' + (d.budget_par_heure ?? 0), 'requêtes / heure'));
+    box.appendChild(carte(d.en_cours ? 'en cours' : (d.actif ? 'en veille' : 'arrêté'), 'état'));
+    document.getElementById('tr-budget').value = d.budget_par_heure || 40;
+    document.getElementById('tr-budget-val').textContent = d.budget_par_heure || 40;
+    document.getElementById('tr-int').value = d.intervalle_s || 20;
+    document.getElementById('tr-int-val').textContent = d.intervalle_s || 20;
+    document.getElementById('tr-toggle').textContent = d.actif ? 'Mettre en pause' : 'Démarrer';
+    const log = document.getElementById('tr-log');
+    log.innerHTML = '';
+    const h = document.createElement('div');
+    h.style.cssText = 'font-weight:600;margin-bottom:6px;opacity:.9';
+    h.textContent = 'Dernières connaissances acquises :';
+    log.appendChild(h);
+    const mods = d.modeles_qui_marchent || {};
+    if(Object.keys(mods).length){
+      const m = document.createElement('div');
+      m.style.cssText = 'font-size:12.5px;opacity:.6;margin-bottom:8px';
+      m.textContent = 'Modèles gratuits utilisés : ' + Object.entries(mods)
+        .map(([k, v]) => k.replace(':free','') + ' ×' + v).join(', ');
+      log.appendChild(m);
+    }
+    (d.prochains || []).forEach(q => {
+      const r = document.createElement('div');
+      r.textContent = '• ' + q;
+      r.style.cssText = 'margin:2px 0;opacity:.8';
+      log.appendChild(r);
+    });
+    if(!(d.prochains || []).length){
+      const r = document.createElement('div');
+      r.textContent = 'Rien encore : laisse tourner quelques minutes.';
+      r.style.opacity = '.6';
+      log.appendChild(r);
+    }
+  }catch(e){
+    box.innerHTML = '';
+    box.appendChild(carte('—', 'serveur injoignable'));
+  }
+}
+
+async function loadWeb(){
+  const box = document.getElementById('web-etat');
+  try{
+    const d = await (await fetch('/api/status', {cache:'no-store'})).json();
+    const w = d.web || {};
+    box.innerHTML = '';
+    const c = carte(w.en_pause ? 'en pause' : 'disponible', 'DuckDuckGo');
+    const c2 = carte(w.cache ?? 0, 'réponses en cache');
+    box.appendChild(c); box.appendChild(c2);
+    box.style.display = 'grid';
+    box.style.gridTemplateColumns = 'repeat(auto-fit,minmax(140px,1fr))';
+    box.style.gap = '10px';
+  }catch(e){ box.textContent = 'État indisponible.'; }
+}
+
+async function loadStats(){
+  const box = document.getElementById('st-cartes');
+  try{
+    const d = await (await fetch('/api/status', {cache:'no-store'})).json();
+    box.innerHTML = '';
+    box.appendChild(carte(d.intents ?? '—', 'intentions'));
+    box.appendChild(carte(d.patterns ?? '—', 'phrases modèles'));
+    box.appendChild(carte(d.kb_facts ?? '—', 'faits en base'));
+    box.appendChild(carte((Math.round((d.accuracy||0)*1000)/10) + ' %', 'précision'));
+    box.appendChild(carte(d.history ?? '—', 'messages'));
+    box.appendChild(carte((d.version || '?'), 'version'));
+    const det = document.getElementById('st-detail');
+    det.textContent = 'Vocabulaire : ' + (d.vocab ?? '—') + ' mots · corpus ' +
+      (d.corpus_facts ?? '—') + ' · cours ' + (d.cours_facts ?? '—');
+  }catch(e){ box.textContent = 'Statistiques indisponibles.'; }
+}
+
+document.getElementById('tr-toggle').addEventListener('click', async () => {
+  const d = await (await fetch('/api/trainer', {cache:'no-store'})).json();
+  await fetch('/api/trainer', {method:'POST', headers:{'Content-Type':'application/json'},
+                               body: JSON.stringify(d.actif ? {arreter:true} : {demarrer:true})});
+  loadTrainer();
+});
+document.getElementById('tr-refresh').addEventListener('click', loadTrainer);
+document.getElementById('web-refresh').addEventListener('click', loadWeb);
+document.getElementById('tr-budget').addEventListener('change', async e => {
+  document.getElementById('tr-budget-val').textContent = e.target.value;
+  await fetch('/api/trainer', {method:'POST', headers:{'Content-Type':'application/json'},
+                               body: JSON.stringify({max_par_heure: +e.target.value})});
+});
+document.getElementById('tr-int').addEventListener('change', async e => {
+  document.getElementById('tr-int-val').textContent = e.target.value;
+  await fetch('/api/trainer', {method:'POST', headers:{'Content-Type':'application/json'},
+                               body: JSON.stringify({intervalle: +e.target.value})});
+});
+
+async function openSettings(){
+  cfgPanel.style.display = 'block';
+  try{
+    const r = await fetch('/api/llm', {cache:'no-store'});
+    const d = await r.json();
+    PROVIDERS = d.fournisseurs || {};
+    const sel = document.getElementById('cfg-provider');
+    sel.innerHTML = '';
+    for(const [k, v] of Object.entries(PROVIDERS)){
+      const o = document.createElement('option');
+      o.value = k; o.textContent = v.label + (v.cle ? '' : ' — sans compte');
+      sel.appendChild(o);
+    }
+    const st = d.status || {};
+    sel.value = st.provider || 'deepseek';
+    document.getElementById('cfg-model').value = st.modele || '';
+    document.getElementById('cfg-key').value = '';
+    updateHelp();
+    const etat = st.actif ? ('actif : ' + st.fournisseur + ' · ' + st.modele) : 'mode local actif';
+    showCfgMsg(etat, true);
+    document.querySelectorAll('.tab').forEach((b, i) => b.classList.toggle('on', i === 0));
+    document.querySelectorAll('[data-sec]').forEach((sec, i) => sec.style.display = i === 0 ? '' : 'none');
+  }catch(e){
+    showCfgMsg("Réglages indisponibles : le serveur ne répond pas.", false);
+  }
+}
+
+function updateHelp(){
+  const k = document.getElementById('cfg-provider').value;
+  const p = PROVIDERS[k] || {};
+  const el = document.getElementById('cfg-help');
+  el.innerHTML = '';
+  const t = document.createElement('span');
+  t.textContent = (p.note || '') + ' ';
+  el.appendChild(t);
+  if(p.url_cle){
+    const a = document.createElement('a');
+    a.href = p.url_cle; a.textContent = 'Obtenir une clé';
+    a.target = '_blank'; a.rel = 'noopener';
+    a.style.cssText = 'color:#6cc7ff';
+    el.appendChild(a);
+  }
+}
+
+document.getElementById('settings').addEventListener('click', openSettings);
+document.getElementById('cfg-close').addEventListener('click', () => cfgPanel.style.display = 'none');
+document.getElementById('cfg-provider').addEventListener('change', updateHelp);
+
+async function saveCfg(extra){
+  const body = Object.assign({
+    enabled: true,
+    provider: document.getElementById('cfg-provider').value,
+    model: document.getElementById('cfg-model').value.trim(),
+  }, extra || {});
+  const key = document.getElementById('cfg-key').value.trim();
+  if(key) body.api_key = key;
+  try{
+    const r = await fetch('/api/llm', {method:'POST', headers:{'Content-Type':'application/json'},
+                                      body: JSON.stringify(body)});
+    const d = await r.json();
+    if(d.test){
+      showCfgMsg(d.test.ok ? ('✅ Connexion réussie : ' + (d.test.provider || '') +
+                             ' — « ' + String(d.test.reply).slice(0, 60) + ' »')
+                           : ('❌ ' + d.test.error), d.test.ok);
+    }else if(d.saved){
+      showCfgMsg('Enregistré. ' + (d.status && d.status.actif ?
+        'Le grand modèle répond désormais.' : 'Mode local.'), true);
+    }else{
+      showCfgMsg("Impossible d'enregistrer.", false);
+    }
+  }catch(e){
+    showCfgMsg("Le serveur n'a pas répondu.", false);
+  }
+}
+
+document.getElementById('cfg-save').addEventListener('click', () => saveCfg());
+document.getElementById('cfg-test').addEventListener('click', () => saveCfg({tester: true}));
+document.getElementById('cfg-off').addEventListener('click', () =>
+  saveCfg({enabled: false, api_key: ''}));
+
+document.getElementById('clear').addEventListener('click', () => {
+  thread.innerHTML = '';
+  thread.appendChild(empty);
+  empty.style.display = 'flex';
+  fetch('/api/reset', {method:'POST'}).catch(() => {});
+  input.focus();
+});
+
+// Recharger la conversation en cours (l'IA s'en souvient côté serveur)
+(async () => {
+  try{
+    const r = await fetch('/api/history', {cache:'no-store'});
+    if(!r.ok) return;
+    const data = await r.json();
+    if(thread.querySelector('.row')) return;  // l'utilisateur a déjà commencé
+    for(const m of (data.messages || [])){
+      if(m.role !== 'user' && m.role !== 'bot') continue;
+      const b = addRow(m.role, m.text);
+      if(m.role === 'bot' && hasMarkdown(m.text)) renderMarkdown(b, m.text);
+    }
+  }catch(e){ /* silencieux */ }
+})();
+
+input.focus();
+</script>
+</body>
+</html>

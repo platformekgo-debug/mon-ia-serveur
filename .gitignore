@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+cloudflared
+cloudflared.exe
+data/server.log
+data/gardien.json
+data/llm.json
+data/gardien.log
+data/history.db

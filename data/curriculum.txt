@@ -1,0 +1,741 @@
+# PROGRAMME D'ÉTUDE DE L'IA — une question par ligne
+# L'entraîneur va chercher la réponse en ligne et la mémorise.
+Quelle est la capitale de l'Afghanistan
+Quelle est la capitale de l'Afrique du Sud
+Quelle est la capitale de l'Albanie
+Quelle est la capitale de l'Algérie
+Quelle est la capitale de l'Allemagne
+Quelle est la capitale de l'Angola
+Quelle est la capitale de l'Arabie saoudite
+Quelle est la capitale de l'Argentine
+Quelle est la capitale de l'Arménie
+Quelle est la capitale de l'Australie
+Quelle est la capitale de l'Autriche
+Quelle est la capitale de l'Azerbaïdjan
+Quelle est la capitale du Bangladesh
+Quelle est la capitale de la Belgique
+Quelle est la capitale du Bénin
+Quelle est la capitale de la Biélorussie
+Quelle est la capitale de la Bolivie
+Quelle est la capitale de la Bosnie
+Quelle est la capitale du Botswana
+Quelle est la capitale du Brésil
+Quelle est la capitale de la Bulgarie
+Quelle est la capitale du Burkina Faso
+Quelle est la capitale du Burundi
+Quelle est la capitale du Cambodge
+Quelle est la capitale du Cameroun
+Quelle est la capitale du Canada
+Quelle est la capitale du Cap-Vert
+Quelle est la capitale du Chili
+Quelle est la capitale du Chine
+Quelle est la capitale de la Chypre
+Quelle est la capitale de la Colombie
+Quelle est la capitale des Comores
+Quelle est la capitale du Congo
+Quelle est la capitale du Corée du Sud
+Quelle est la capitale du Costa Rica
+Quelle est la capitale de la Côte d'Ivoire
+Quelle est la capitale de la Croatie
+Quelle est la capitale du Cuba
+Quelle est la capitale du Danemark
+Quelle est la capitale du Djibouti
+Quelle est la capitale de l'Égypte
+Quelle est la capitale des Émirats arabes unis
+Quelle est la capitale de l'Équateur
+Quelle est la capitale de l'Érythrée
+Quelle est la capitale de l'Espagne
+Quelle est la capitale de l'Estonie
+Quelle est la capitale de l'Eswatini
+Quelle est la capitale des États-Unis
+Quelle est la capitale de l'Éthiopie
+Quelle est la capitale de la Finlande
+Quelle est la capitale de la France
+Quelle est la capitale du Gabon
+Quelle est la capitale de la Gambie
+Quelle est la capitale de la Géorgie
+Quelle est la capitale du Ghana
+Quelle est la capitale de la Grèce
+Quelle est la capitale du Guatemala
+Quelle est la capitale de la Guinée
+Quelle est la capitale du Guinée-Bissau
+Quelle est la capitale du Guinée équatoriale
+Quelle est la capitale d'Haïti
+Quelle est la capitale d'Honduras
+Quelle est la capitale d'Hongrie
+Quelle est la capitale de l'Inde
+Quelle est la capitale de l'Indonésie
+Quelle est la capitale de l'Irak
+Quelle est la capitale de l'Iran
+Quelle est la capitale de l'Irlande
+Quelle est la capitale de l'Islande
+Quelle est la capitale de l'Israël
+Quelle est la capitale de l'Italie
+Quelle est la capitale de la Jamaïque
+Quelle est la capitale du Japon
+Quelle est la capitale de la Jordanie
+Quelle est la capitale du Kazakhstan
+Quelle est la capitale du Kenya
+Quelle est la capitale du Kirghizistan
+Quelle est la capitale du Koweït
+Quelle est la capitale du Laos
+Quelle est la capitale du Lesotho
+Quelle est la capitale de la Lettonie
+Quelle est la capitale du Liban
+Quelle est la capitale du Liberia
+Quelle est la capitale de la Libye
+Quelle est la capitale de la Lituanie
+Quelle est la capitale du Luxembourg
+Quelle est la capitale du Macédoine du Nord
+Quelle est la capitale du Madagascar
+Quelle est la capitale de la Malaisie
+Quelle est la capitale du Malawi
+Quelle est la capitale du Mali
+Quelle est la capitale de la Malte
+Quelle est la capitale du Maroc
+Quelle est la capitale du Maurice
+Quelle est la capitale de la Mauritanie
+Quelle est la capitale du Mexique
+Quelle est la capitale de la Moldavie
+Quelle est la capitale de la Mongolie
+Quelle est la capitale du Monténégro
+Quelle est la capitale du Mozambique
+Quelle est la capitale de la Namibie
+Quelle est la capitale du Népal
+Quelle est la capitale du Nicaragua
+Quelle est la capitale du Niger
+Quelle est la capitale du Nigeria
+Quelle est la capitale de la Norvège
+Quelle est la capitale du Nouvelle-Zélande
+Quelle est la capitale de l'Oman
+Quelle est la capitale de l'Ouganda
+Quelle est la capitale de l'Ouzbékistan
+Quelle est la capitale du Pakistan
+Quelle est la capitale du Panama
+Quelle est la capitale du Paraguay
+Quelle est la capitale des Pays-Bas
+Quelle est la capitale du Pérou
+Quelle est la capitale des Philippines
+Quelle est la capitale de la Pologne
+Quelle est la capitale du Portugal
+Quelle est la capitale du Qatar
+Quelle est la capitale de la République centrafricaine
+Quelle est la capitale de la République démocratique du Congo
+Quelle est la capitale de la République dominicaine
+Quelle est la capitale de la République tchèque
+Quelle est la capitale de la Roumanie
+Quelle est la capitale du Royaume-Uni
+Quelle est la capitale de la Russie
+Quelle est la capitale du Rwanda
+Quelle est la capitale du Salvador
+Quelle est la capitale du Sénégal
+Quelle est la capitale de la Serbie
+Quelle est la capitale des Seychelles
+Quelle est la capitale du Sierra Leone
+Quelle est la capitale du Singapour
+Quelle est la capitale de la Slovaquie
+Quelle est la capitale de la Slovénie
+Quelle est la capitale de la Somalie
+Quelle est la capitale du Soudan
+Quelle est la capitale du Soudan du Sud
+Quelle est la capitale du Sri Lanka
+Quelle est la capitale de la Suède
+Quelle est la capitale de la Suisse
+Quelle est la capitale du Suriname
+Quelle est la capitale de la Syrie
+Quelle est la capitale du Tadjikistan
+Quelle est la capitale de la Tanzanie
+Quelle est la capitale du Tchad
+Quelle est la capitale du Thaïlande
+Quelle est la capitale du Togo
+Quelle est la capitale de la Tunisie
+Quelle est la capitale du Turkménistan
+Quelle est la capitale de la Turquie
+Quelle est la capitale de l'Ukraine
+Quelle est la capitale de l'Uruguay
+Quelle est la capitale du Venezuela
+Quelle est la capitale du Vietnam
+Quelle est la capitale de l'Yémen
+Quelle est la capitale de la Zambie
+Quelle est la capitale du Zimbabwe
+Quelle est la monnaie de la France
+Quelle est la monnaie de l'Allemagne
+Quelle est la monnaie de l'Espagne
+Quelle est la monnaie de l'Italie
+Quelle est la monnaie du Portugal
+Quelle est la monnaie de la Belgique
+Quelle est la monnaie du Sénégal
+Quelle est la monnaie du Mali
+Quelle est la monnaie du Burkina Faso
+Quelle est la monnaie du Bénin
+Quelle est la monnaie du Togo
+Quelle est la monnaie du Niger
+Quelle est la monnaie du Guinée-Bissau
+Quelle est la monnaie du Ghana
+Quelle est la monnaie du Nigeria
+Quelle est la monnaie du Maroc
+Quelle est la monnaie de l'Algérie
+Quelle est la monnaie de la Tunisie
+Quelle est la monnaie de l'Égypte
+Quelle est la monnaie des États-Unis
+Quelle est la monnaie du Canada
+Quelle est la monnaie du Royaume-Uni
+Quelle est la monnaie du Japon
+Quelle est la monnaie du Chine
+Quelle est la monnaie de l'Inde
+Quelle est la monnaie du Brésil
+Quelle est la monnaie de la Russie
+Quelle est la monnaie de l'Afrique du Sud
+Quelle est la monnaie du Kenya
+Quelle est la monnaie de la Tanzanie
+Quelle est la monnaie de l'Ouganda
+Quelle est la monnaie de l'Éthiopie
+Quelle est la monnaie du Rwanda
+Quelle est la monnaie du Burundi
+Quelle est la monnaie de la Gambie
+Quelle est la monnaie du Cap-Vert
+Quelle est la monnaie de la Mauritanie
+Quelle est la monnaie du Madagascar
+Quelle est la monnaie du Maurice
+Quelle est la monnaie des Seychelles
+Quelle est la monnaie de l'Arabie saoudite
+Quelle est la monnaie des Émirats arabes unis
+Quelle est la monnaie du Qatar
+Quelle est la monnaie de la Turquie
+Quelle est la monnaie de l'Australie
+Quelle est la monnaie du Mexique
+Quelle est la monnaie de l'Argentine
+Quelle est la monnaie de la Suisse
+Quelle est la monnaie de la Suède
+Quelle est la monnaie de la Norvège
+Quelle est la monnaie du Danemark
+Quelle est la monnaie de la Pologne
+Quelle est la monnaie de la République tchèque
+Quelle est la monnaie de la Grèce
+Quelle est la monnaie des Pays-Bas
+Quelle est la monnaie de l'Autriche
+Dans quel pays se trouve Korhogo
+Où se trouve la ville de Korhogo
+Dans quel pays se trouve Abidjan
+Où se trouve la ville de Abidjan
+Dans quel pays se trouve Yamoussoukro
+Où se trouve la ville de Yamoussoukro
+Dans quel pays se trouve Bouaké
+Où se trouve la ville de Bouaké
+Dans quel pays se trouve San-Pédro
+Où se trouve la ville de San-Pédro
+Dans quel pays se trouve Man
+Où se trouve la ville de Man
+Dans quel pays se trouve Daloa
+Où se trouve la ville de Daloa
+Dans quel pays se trouve Gagnoa
+Où se trouve la ville de Gagnoa
+Dans quel pays se trouve Dakar
+Où se trouve la ville de Dakar
+Dans quel pays se trouve Thiès
+Où se trouve la ville de Thiès
+Dans quel pays se trouve Touba
+Où se trouve la ville de Touba
+Dans quel pays se trouve Bamako
+Où se trouve la ville de Bamako
+Dans quel pays se trouve Ségou
+Où se trouve la ville de Ségou
+Dans quel pays se trouve Tombouctou
+Où se trouve la ville de Tombouctou
+Dans quel pays se trouve Ouagadougou
+Où se trouve la ville de Ouagadougou
+Dans quel pays se trouve Bobo-Dioulasso
+Où se trouve la ville de Bobo-Dioulasso
+Dans quel pays se trouve Niamey
+Où se trouve la ville de Niamey
+Dans quel pays se trouve Zinder
+Où se trouve la ville de Zinder
+Dans quel pays se trouve Lomé
+Où se trouve la ville de Lomé
+Dans quel pays se trouve Cotonou
+Où se trouve la ville de Cotonou
+Dans quel pays se trouve Porto-Novo
+Où se trouve la ville de Porto-Novo
+Dans quel pays se trouve Conakry
+Où se trouve la ville de Conakry
+Dans quel pays se trouve Accra
+Où se trouve la ville de Accra
+Dans quel pays se trouve Kumasi
+Où se trouve la ville de Kumasi
+Dans quel pays se trouve Lagos
+Où se trouve la ville de Lagos
+Dans quel pays se trouve Abuja
+Où se trouve la ville de Abuja
+Dans quel pays se trouve Douala
+Où se trouve la ville de Douala
+Dans quel pays se trouve Yaoundé
+Où se trouve la ville de Yaoundé
+Dans quel pays se trouve Libreville
+Où se trouve la ville de Libreville
+Dans quel pays se trouve Kinshasa
+Où se trouve la ville de Kinshasa
+Dans quel pays se trouve Brazzaville
+Où se trouve la ville de Brazzaville
+Dans quel pays se trouve Nairobi
+Où se trouve la ville de Nairobi
+Dans quel pays se trouve Mombasa
+Où se trouve la ville de Mombasa
+Dans quel pays se trouve Addis-Abeba
+Où se trouve la ville de Addis-Abeba
+Dans quel pays se trouve Kigali
+Où se trouve la ville de Kigali
+Dans quel pays se trouve Bujumbura
+Où se trouve la ville de Bujumbura
+Dans quel pays se trouve Dar es Salaam
+Où se trouve la ville de Dar es Salaam
+Dans quel pays se trouve Zanzibar
+Où se trouve la ville de Zanzibar
+Dans quel pays se trouve Le Cap
+Où se trouve la ville de Le Cap
+Dans quel pays se trouve Johannesburg
+Où se trouve la ville de Johannesburg
+Dans quel pays se trouve Le Caire
+Où se trouve la ville de Le Caire
+Dans quel pays se trouve Alexandrie
+Où se trouve la ville de Alexandrie
+Dans quel pays se trouve Casablanca
+Où se trouve la ville de Casablanca
+Dans quel pays se trouve Marrakech
+Où se trouve la ville de Marrakech
+Dans quel pays se trouve Alger
+Où se trouve la ville de Alger
+Dans quel pays se trouve Oran
+Où se trouve la ville de Oran
+Dans quel pays se trouve Tunis
+Où se trouve la ville de Tunis
+Dans quel pays se trouve Tripoli
+Où se trouve la ville de Tripoli
+Dans quel pays se trouve Khartoum
+Où se trouve la ville de Khartoum
+Dans quel pays se trouve Djibouti
+Où se trouve la ville de Djibouti
+Dans quel pays se trouve Antananarivo
+Où se trouve la ville de Antananarivo
+Dans quel pays se trouve Port-Louis
+Où se trouve la ville de Port-Louis
+Dans quel pays se trouve Praia
+Où se trouve la ville de Praia
+Dans quel pays se trouve Banjul
+Où se trouve la ville de Banjul
+Dans quel pays se trouve Bissau
+Où se trouve la ville de Bissau
+Dans quel pays se trouve Monrovia
+Où se trouve la ville de Monrovia
+Dans quel pays se trouve Freetown
+Où se trouve la ville de Freetown
+Dans quel pays se trouve Lusaka
+Où se trouve la ville de Lusaka
+Dans quel pays se trouve Harare
+Où se trouve la ville de Harare
+Dans quel pays se trouve Gaborone
+Où se trouve la ville de Gaborone
+Dans quel pays se trouve Windhoek
+Où se trouve la ville de Windhoek
+Dans quel pays se trouve Maputo
+Où se trouve la ville de Maputo
+Dans quel pays se trouve Luanda
+Où se trouve la ville de Luanda
+Dans quel pays se trouve Kampala
+Où se trouve la ville de Kampala
+Dans quel pays se trouve Mogadiscio
+Où se trouve la ville de Mogadiscio
+Dans quel pays se trouve Asmara
+Où se trouve la ville de Asmara
+Dans quel pays se trouve Moroni
+Où se trouve la ville de Moroni
+Dans quel pays se trouve Victoria
+Où se trouve la ville de Victoria
+Qu'est-ce que l'oxygène
+Qu'est-ce que l'azote
+Qu'est-ce qu'une molécule
+Qu'est-ce qu'un ion
+Qu'est-ce qu'un acide
+Qu'est-ce qu'une base en chimie
+Qu'est-ce que le pH
+Qu'est-ce que la rouille
+Qu'est-ce que la fermentation
+Qu'est-ce que la combustion
+Qu'est-ce que le cerveau
+Qu'est-ce que le système nerveux
+Qu'est-ce que le système digestif
+Quel est le rôle du foie
+Quel est le rôle des reins
+Quel est le rôle de l'estomac
+Qu'est-ce que le sang
+Quel est le rôle des globules rouges
+Quel est le rôle des globules blancs
+Quel est le rôle des plaquettes
+Combien de litres de sang a un adulte
+Quel est le muscle le plus puissant du corps
+Quel est le plus petit os du corps humain
+Quel est le plus long os du corps humain
+Combien de muscles a le corps humain
+Combien de temps vit un globule rouge
+Qu'est-ce que le système immunitaire
+Qu'est-ce qu'un anticorps
+Qu'est-ce que la fièvre
+Quelle est la température normale du corps humain
+Combien de fois bat le cœur par minute
+Qu'est-ce que la respiration
+Combien de neurones a le cerveau humain
+Qu'est-ce que la mémoire
+Qu'est-ce que le sommeil paradoxal
+Qu'est-ce que le rhume
+Qu'est-ce que la grippe
+Qu'est-ce qu'une bactérie
+Qu'est-ce qu'un virus
+Qu'est-ce qu'un champignon
+Qu'est-ce qu'un antibiotique
+Pourquoi les antibiotiques ne soignent pas la grippe
+Qu'est-ce qu'un vaccin et comment il agit
+Qu'est-ce que la fermentation du manioc
+Qu'est-ce que le gluten
+Qu'est-ce que le cholestérol
+Qu'est-ce que le sucre
+Qu'est-ce que le sel et son rôle
+Qu'est-ce que les protéines
+Qu'est-ce que les glucides
+Qu'est-ce que les lipides
+Qu'est-ce que les fibres alimentaires
+Qu'est-ce que le fer dans l'alimentation
+Qu'est-ce que le calcium
+Qu'est-ce que la vitamine C
+Qu'est-ce que la vitamine A
+Qu'est-ce que la vitamine D
+Qu'est-ce qu'une carence alimentaire
+Qu'est-ce que la malnutrition
+Qui a inventé l'imprimerie
+Qui a inventé le téléphone
+Qui a inventé l'ampoule électrique
+Qui a inventé l'automobile
+Qui a inventé l'avion
+Qui a inventé la radio
+Qui a inventé la télévision
+Qui a inventé l'ordinateur
+Qui a inventé le World Wide Web
+Qui a inventé l'email
+Qui a inventé le stylo à bille
+Qui a inventé le vaccin
+Qui a découvert la pénicilline
+Qui a découvert l'électricité
+Qui a fait le premier tour du monde
+Qui était Cléopâtre
+Qui était Jules César
+Qui était Charlemagne
+Qui était Christophe Colomb
+Qui était Léonard de Vinci
+Qui était Galilée
+Qui était Newton
+Qui était Einstein
+Qui était Marie Curie
+Qui était Louis Pasteur
+Qui était Gandhi
+Qui était Martin Luther King
+Qui était Rosa Parks
+Qui était Che Guevara
+Qui était Mao Zedong
+Qui était Kennedy
+Qui était De Gaulle
+Qui était Kwame Nkrumah au Ghana
+Qui était Sékou Touré
+Qui était Houphouët-Boigny en Côte d'Ivoire
+Qui était Mobutu
+Qui était Haïlé Sélassié
+Qui était Jomo Kenyatta
+Qui était Julius Nyerere
+Quand l'Afrique du Sud a-t-elle eu la fin de l'apartheid
+Quand a eu lieu la révolution française
+Quand a eu lieu la révolution industrielle
+Quand a eu lieu la chute de l'URSS
+Quand a eu lieu la guerre froide
+Quand a eu lieu le génocide rwandais
+Quand l'esclavage a-t-il été aboli en France
+Quand l'esclavage a-t-il été aboli aux États-Unis
+Quand l'homme est-il allé dans l'espace
+Qui est la première femme dans l'espace
+Quand a eu lieu Tchernobyl
+Quand a eu lieu le 11 septembre
+Quand a été créée l'ONU
+Quand a eu lieu la bataille de Waterloo
+Quand l'Égypte a-t-elle été indépendante
+Quand l'Inde a-t-elle été indépendante
+Quand le Ghana a-t-il été indépendant
+Quand le Sénégal a-t-il été indépendant
+Quand le Mali a-t-il été indépendant
+Quand le Burkina Faso a-t-il été indépendant
+Quand le Nigeria a-t-il été indépendant
+Quand le Cameroun a-t-il été indépendant
+Quand la RDC a-t-elle été indépendante
+Quand l'Algérie a-t-elle été indépendante
+Quand le Maroc a-t-il été indépendant
+Quand la Tunisie a-t-elle été indépendante
+Quand la Guinée a-t-elle été indépendante
+Quand le Togo a-t-il été indépendant
+Quand le Bénin a-t-il été indépendant
+Quand le Niger a-t-il été indépendant
+Quand le Tchad a-t-il été indépendant
+Quand le Gabon a-t-il été indépendant
+Quand le Congo a-t-il été indépendant
+Qui a peint Guernica
+Qui a peint les Tournesols
+Qui a peint le plafond de la chapelle Sixtine
+Qui a composé la Cinquième symphonie
+Qui a composé les Quatre Saisons
+Qui a composé la Neuvième symphonie avec l'Ode à la joie
+Qu'est-ce que le jazz
+Qu'est-ce que le blues
+Qu'est-ce que le hip-hop
+Qu'est-ce que le rap
+Qu'est-ce que la salsa
+Qu'est-ce que le makossa
+Qu'est-ce que le highlife
+Qu'est-ce que le mbalax
+Qui est Youssou N'Dour
+Qui est Fally Ipupa
+Qui est Davido
+Qui est Burna Boy
+Qui est Wizkid
+Qui est Angélique Kidjo
+Qui est Miriam Makeba
+Qui est Alpha Blondy
+Qui est Aïcha Koné
+Qui est Meiway
+Qui est Serge Beynaud
+Qui est DJ Mix Premier
+Quel est le film le plus vu de l'histoire
+Qui a réalisé Titanic
+Qui a réalisé le Parrain
+Qu'est-ce que Nollywood
+Qu'est-ce que la télénovela
+Qu'est-ce que le prix Nobel
+Qui a reçu le prix Nobel de littérature africain
+Qui a reçu le prix Nobel de la paix africain
+Qu'est-ce que le prix Goncourt
+Qu'est-ce que l'Académie française
+Combien de joueurs dans une équipe de rugby
+Combien de temps dure un match de basket
+Combien de temps dure un match de handball
+Combien de trous dans un parcours de golf
+Combien de joueurs dans une équipe de volley
+Combien de sets pour gagner un match de tennis
+Qu'est-ce que la Coupe du monde de football
+Quel pays a gagné le plus de Coupes du monde
+Qui a gagné la Coupe du monde 2022
+Qui a gagné la CAN 2024
+Qui a gagné la CAN 2022
+Quelle est la CAN
+Combien de fois le Cameroun a gagné la CAN
+Combien de fois le Ghana a gagné la CAN
+Qu'est-ce que les Jeux olympiques
+Où ont eu lieu les JO 2024
+Qui est Usain Bolt
+Qui est Eliud Kipchoge
+Qui est Serena Williams
+Qui est Roger Federer
+Qui est Rafael Nadal
+Qui est Michael Jordan
+Qui est LeBron James
+Qui est Pelé
+Qui est Diego Maradona
+Qui est Kylian Mbappé
+Qui est Samuel Eto'o
+Qui est George Weah
+Qu'est-ce que le hors-jeu au football
+Combien de temps dure un marathon
+Qu'est-ce que le VAR
+Quel est le sport le plus pratiqué en Côte d'Ivoire
+Qu'est-ce que le décathlon
+Quelle est la danse traditionnelle ivoirienne la plus connue
+Qu'est-ce que le ziglibithy
+Qu'est-ce que le pagne baoulé
+Qu'est-ce que le kita
+Qu'est-ce que la dot en Côte d'Ivoire
+Qu'est-ce que la fête du dipri
+Qu'est-ce que la fête de l'abissa
+Qu'est-ce que le poro
+Qu'est-ce que le balafon
+Qu'est-ce que le djembe
+Qu'est-ce que la kora
+Qu'est-ce qu'un griot
+Qu'est-ce que l'attiéké et son origine
+Qu'est-ce que le Festival des masques de Korhogo
+Qu'est-ce que la Fête des masques de Man
+Quelle est la plus grande université de Côte d'Ivoire
+Qu'est-ce que le baccalauréat
+Quelle est la langue officielle de la Côte d'Ivoire
+Combien d'ethnies en Côte d'Ivoire
+Quels sont les grands groupes ethniques ivoiriens
+Qu'est-ce que le royaume d'Abron
+Quelle est l'histoire de Bondoukou
+Qu'est-ce que le tissu wax
+Qu'est-ce que la conférence nationale de 1990 en Côte d'Ivoire
+Quand la Côte d'Ivoire a-t-elle connu une crise politique
+Qui est Laurent Gbagbo
+Qui est Alassane Ouattara
+Qui est Henri Konan Bédié
+Qui est Charles Konan Banny
+Comment obtenir un extrait de naissance en Côte d'Ivoire
+Comment obtenir une carte nationale d'identité
+Qu'est-ce que l'ONECI
+Qu'est-ce que le permis de conduire
+Comment ouvrir un compte bancaire
+Qu'est-ce qu'un compte mobile money
+Comment créer une adresse email
+Comment reconnaître une arnaque en ligne
+Comment demander un visa pour la France
+Qu'est-ce qu'un passeport CEDEAP
+Comment voter en Côte d'Ivoire
+Qu'est-ce que la CEI
+Comment porter plainte
+Qu'est-ce qu'un contrat de travail
+Qu'est-ce que le SMIG
+Quels sont les droits d'un employé
+Comment calculer un salaire net
+Comment économiser pour un projet
+Comment négocier un salaire
+Qu'est-ce que la tontine
+Comment créer un CV sans expérience
+Comment se préparer à un entretien d'embauche
+Comment se présenter en 2 minutes
+Comment éviter les fautes d'orthographe
+Comment faire une dissertation
+Comment réviser un examen en une semaine
+Comment apprendre par cœur efficacement
+Comment gérer son temps
+Qu'est-ce que la méthode Pomodoro
+Comment faire un budget mensuel
+Comment réduire sa facture d'électricité
+Comment entretenir une moto
+Comment entretenir un climatiseur
+Comment installer des panneaux solaires
+Qu'est-ce que l'islam
+Quels sont les cinq piliers de l'islam
+Qu'est-ce que le ramadan
+Qu'est-ce que le christianisme
+Quels sont les grands courants du christianisme
+Qu'est-ce que le judaïsme
+Qu'est-ce que le bouddhisme
+Qu'est-ce que l'hindouisme
+Qu'est-ce que le vaudou
+Qu'est-ce que l'animisme
+Qu'est-ce que le syncrétisme
+Qu'est-ce que l'athéisme
+Qu'est-ce que l'agnosticisme
+Qu'est-ce que la liberté d'expression
+Qu'est-ce que la tolérance
+Qu'est-ce que le libre arbitre
+Qu'est-ce que la vérité
+Qu'est-ce que le doute
+Qu'est-ce que le sens de la vie
+Qu'est-ce que l'éthique
+Qu'est-ce que la solidarité
+Qu'est-ce que le développement personnel
+Qu'est-ce que ChatGPT
+Qu'est-ce qu'un modèle de langage
+Qu'est-ce que l'apprentissage supervisé
+Qu'est-ce que l'apprentissage non supervisé
+Qu'est-ce que l'apprentissage par renforcement
+Qu'est-ce que le deep learning
+Qu'est-ce qu'un GPU
+Qu'est-ce que l'overfitting
+Qu'est-ce qu'un jeu de données
+Qu'est-ce que la fonction d'activation
+Qu'est-ce qu'une fonction de perte
+Qu'est-ce que la rétropropagation
+Qu'est-ce qu'une époque en entraînement
+Qu'est-ce que le biais en IA
+Qu'est-ce que le prompt
+Qu'est-ce que la vision par ordinateur
+Qu'est-ce que la reconnaissance vocale
+Qu'est-ce qu'un chatbot
+Qu'est-ce que le RGPD
+Qu'est-ce que le deepfake
+Qu'est-ce que l'informatique quantique
+Qu'est-ce que la cybersécurité
+Qu'est-ce que la 2FA
+Qu'est-ce que le Bluetooth
+Qu'est-ce qu'un cookie
+Qu'est-ce qu'un VPN
+Qu'est-ce que le DNS
+Qu'est-ce qu'une URL
+Qu'est-ce qu'un serveur web
+Qu'est-ce que le HTTP
+Qu'est-ce que le JSON
+Qu'est-ce qu'une API
+Qu'est-ce que TensorFlow
+Qu'est-ce que PyTorch
+Qu'est-ce que SQL
+Qu'est-ce que Linux
+Qu'est-ce que Git
+Qu'est-ce qu'un bug
+Qu'est-ce que la programmation
+Qu'est-ce qu'une variable en programmation
+Qu'est-ce qu'une boucle en programmation
+Qu'est-ce qu'une fonction en programmation
+Qu'est-ce qu'une classe en programmation
+Qu'est-ce que l'internet des objets
+Qu'est-ce qu'un smartphone
+Quelle est la différence entre SSD et disque dur
+Combien d'octets dans un gigaoctet
+Qu'est-ce que le stress
+Comment gérer une dispute
+Comment aider un ami en difficulté
+Comment prendre une décision difficile
+Comment dire non sans blesser
+Comment pardonner
+Qu'est-ce que l'échec
+Qu'est-ce que la confiance en soi
+Comment développer la confiance en soi
+Qu'est-ce que la dépression
+Quand consulter un médecin pour la santé mentale
+Qu'est-ce que l'anxiété
+Comment respirer pour se calmer en cas de panique
+Qu'est-ce que la jalousie
+Comment communiquer dans un couple
+Comment élever un enfant avec bienveillance
+Qu'est-ce que le harcèlement
+Que faire en cas de harcèlement scolaire
+Que veut dire coupé-décalé
+Que veut dire c'est comment
+Que veut dire on dit quoi
+Que veut dire tourner
+Que veut dire l'or noir
+Que veut dire la mondialisation
+Que veut dire l'apartheid
+Combien de temps faut-il pour apprendre une langue
+Combien de temps dure la cuisson du riz
+Quel est le meilleur moment pour semer
+Qu'est-ce que la photosynthèse pour les enfants
+Qu'est-ce que l'eau
+Qu'est-ce que le vent
+Qu'est-ce que les nuages
+Qu'est-ce que la pluie
+Qu'est-ce qu'un orage
+Qu'est-ce qu'un cyclone
+Qu'est-ce que la sécheresse
+Qu'est-ce que l'érosion
+Qu'est-ce que l'énergie éolienne
+Qu'est-ce que l'énergie hydraulique
+Qu'est-ce que le biogaz
+Qu'est-ce que le sol
+Qu'est-ce que l'humus
+Qu'est-ce que l'irrigation goutte à goutte
+Qu'est-ce que la jachère
+Qu'est-ce que l'agroforesterie
+Qu'est-ce que la culture du cacao
+Qu'est-ce que la culture du café
+Qu'est-ce que la culture de l'anacarde
+Qu'est-ce que la culture de l'hévéa
+Qu'est-ce que la culture du coton
+Qu'est-ce que la culture de l'igname
+Qu'est-ce que la culture du riz irrigué
+Qu'est-ce que l'élevage de poulets de chair
+Qu'est-ce que l'élevage de porcs
+Qu'est-ce que la pisciculture
+Qu'est-ce que l'apiculture
+Qu'est-ce que la transformation du manioc

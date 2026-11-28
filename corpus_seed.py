@@ -1,0 +1,452 @@
+# -*- coding: utf-8 -*-
+"""
+CORPUS DE CONNAISSANCES — ce que je transmets à l'IA locale.
+
+Chaque entrée = (question canonique, réponse). La question canonique contient
+les mots-clés : la recherche de l'IA exige que 60 % des mots de la question de
+l'utilisateur se retrouvent dedans, donc ces entrées répondent ensuite hors
+ligne, instantanément, à des dizaines de reformulations.
+
+Lancer :  python3 corpus_seed.py
+Idempotent : relancer ne crée pas de doublons.
+"""
+
+CORPUS = {}
+
+CORPUS["geographie"] = [
+    ("Quelle est la capitale de la France", "La capitale de la France est Paris."),
+    ("Quelle est la capitale de la Côte d'Ivoire", "La capitale politique de la Côte d'Ivoire est Yamoussoukro ; Abidjan en est la capitale économique."),
+    ("Quelle est la capitale du Sénégal", "La capitale du Sénégal est Dakar."),
+    ("Quelle est la capitale du Mali", "La capitale du Mali est Bamako."),
+    ("Quelle est la capitale du Burkina Faso", "La capitale du Burkina Faso est Ouagadougou."),
+    ("Quelle est la capitale du Niger", "La capitale du Niger est Niamey."),
+    ("Quelle est la capitale du Ghana", "La capitale du Ghana est Accra."),
+    ("Quelle est la capitale du Nigeria", "La capitale du Nigeria est Abuja (Lagos est la plus grande ville)."),
+    ("Quelle est la capitale du Bénin", "La capitale du Bénin est Porto-Novo ; Cotonou est la capitale économique."),
+    ("Quelle est la capitale du Togo", "La capitale du Togo est Lomé."),
+    ("Quelle est la capitale de la Guinée", "La capitale de la Guinée est Conakry."),
+    ("Quelle est la capitale du Maroc", "La capitale du Maroc est Rabat."),
+    ("Quelle est la capitale de l'Algérie", "La capitale de l'Algérie est Alger."),
+    ("Quelle est la capitale de l'Égypte", "La capitale de l'Égypte est Le Caire."),
+    ("Quelle est la capitale du Cameroun", "La capitale du Cameroun est Yaoundé."),
+    ("Quelle est la capitale de la RDC", "La capitale de la République démocratique du Congo est Kinshasa."),
+    ("Quelle est la capitale de l'Afrique du Sud", "L'Afrique du Sud a trois capitales : Pretoria (exécutive), Le Cap (législative) et Bloemfontein (judiciaire)."),
+    ("Quelle est la capitale de l'Éthiopie", "La capitale de l'Éthiopie est Addis-Abeba, siège de l'Union africaine."),
+    ("Quelle est la capitale du Kenya", "La capitale du Kenya est Nairobi."),
+    ("Quelle est la capitale du Royaume-Uni", "La capitale du Royaume-Uni est Londres."),
+    ("Quelle est la capitale des États-Unis", "La capitale des États-Unis est Washington, D.C."),
+    ("Quelle est la capitale du Canada", "La capitale du Canada est Ottawa."),
+    ("Quelle est la capitale du Brésil", "La capitale du Brésil est Brasilia."),
+    ("Quelle est la capitale de l'Argentine", "La capitale de l'Argentine est Buenos Aires."),
+    ("Quelle est la capitale du Japon", "La capitale du Japon est Tokyo."),
+    ("Quelle est la capitale de la Chine", "La capitale de la Chine est Pékin (Beijing)."),
+    ("Quelle est la capitale de l'Inde", "La capitale de l'Inde est New Delhi."),
+    ("Quelle est la capitale de la Russie", "La capitale de la Russie est Moscou."),
+    ("Quelle est la capitale de l'Allemagne", "La capitale de l'Allemagne est Berlin."),
+    ("Quelle est la capitale de l'Italie", "La capitale de l'Italie est Rome."),
+    ("Quelle est la capitale de l'Espagne", "La capitale de l'Espagne est Madrid."),
+    ("Quelle est la capitale du Portugal", "La capitale du Portugal est Lisbonne."),
+    ("Quelle est la capitale de la Belgique", "La capitale de la Belgique est Bruxelles."),
+    ("Quelle est la capitale de la Suisse", "La capitale fédérale de la Suisse est Berne."),
+    ("Quelle est la capitale du Canada et sa monnaie", "Ottawa est la capitale du Canada et sa monnaie est le dollar canadien."),
+    ("Quel est le plus grand océan du monde", "L'océan Pacifique est le plus grand et le plus profond des océans."),
+    ("Quel est le plus long fleuve du monde", "Le Nil (environ 6 650 km) et l'Amazone (environ 6 400 km) se disputent le titre de plus long fleuve, selon la méthode de mesure. L'Amazone est le plus puissant."),
+    ("Quel est le plus long fleuve d'Afrique", "Le Nil est le plus long fleuve d'Afrique."),
+    ("Quel est le plus grand désert du monde", "Le plus grand désert chaud est le Sahara ; le plus grand désert au sens climatique est l'Antarctique."),
+    ("Quelle est la plus haute montagne du monde", "L'Everest, dans l'Himalaya, culmine à 8 849 mètres."),
+    ("Quelle est la plus haute montagne d'Afrique", "Le Kilimandjaro, en Tanzanie, culmine à 5 895 mètres."),
+    ("Quel est le plus grand pays du monde", "La Russie est le plus grand pays du monde par sa superficie (environ 17 millions de km²)."),
+    ("Quel est le plus petit pays du monde", "Le Vatican est le plus petit État du monde."),
+    ("Combien de continents y a-t-il sur Terre", "On compte cinq continents (Afrique, Amérique, Asie, Europe, Océanie) ou six/sept selon les traditions : l'Amérique peut être divisée en deux et l'Antarctique ajouté."),
+    ("Combien de pays y a-t-il dans le monde", "L'ONU reconnaît 193 États membres, plus quelques territoires et observateurs (environ 195 à 197 pays selon les critères)."),
+    ("Quel est le plus grand pays d'Afrique", "L'Algérie est le plus grand pays d'Afrique par sa superficie."),
+    ("Quelle est la plus grande ville d'Afrique", "Le Caire et Lagos sont les plus grandes agglomérations d'Afrique ; Lagos est la plus peuplée."),
+    ("Où se trouve la Côte d'Ivoire", "La Côte d'Ivoire est un pays d'Afrique de l'Ouest, bordé par le Golfe de Guinée, entre le Ghana, le Liberia, la Guinée, le Mali et le Burkina Faso."),
+    ("Quelle est la monnaie de la Côte d'Ivoire", "Le franc CFA (XOF) est la monnaie de la Côte d'Ivoire, émise par la BCEAO."),
+    ("Combien d'habitants a la Côte d'Ivoire", "La Côte d'Ivoire compte environ 30 millions d'habitants (recensement 2021 : 29,4 millions)."),
+    ("Quelles sont les langues parlées en Côte d'Ivoire", "Le français est la langue officielle ; on parle aussi le dioula, le baoulé, le bété, le sénoufo, le yacouba, l'agni et une soixantaine d'autres langues."),
+    ("Quelle est la religion dominante en Côte d'Ivoire", "La Côte d'Ivoire est un pays de coexistence religieuse : l'islam et le christianisme sont les deux principales religions, avec une part importante de religions traditionnelles et de non-croyants."),
+    ("Quelles sont les régions de la Côte d'Ivoire", "La Côte d'Ivoire est divisée en districts (dont Abidjan et Yamoussoukro autonomes) et en régions. Le Nord est le domaine des savanes, le Sud celui de la forêt."),
+    ("Quel est le climat de la Côte d'Ivoire", "Le climat est tropical : deux saisons des pluies et deux saisons sèches dans le Sud, une seule saison des pluies dans le Nord, et un harmattan sec de décembre à février."),
+    ("Quel est le plus grand lac d'Afrique", "Le lac Victoria est le plus grand lac d'Afrique et la source du Nil blanc."),
+    ("Quel est le fleuve le plus long de Côte d'Ivoire", "Le Bandama est le plus long fleuve entièrement ivoirien ; le Sassandra, le Cavally et la Comoé sont les autres grands fleuves."),
+    ("Quelle est la plus grande forêt de Côte d'Ivoire", "Le parc national de Taï, au sud-ouest, abrite l'une des dernières grandes forêts primaires d'Afrique de l'Ouest (patrimoine mondial)."),
+    ("Quel est le plus grand parc national de Côte d'Ivoire", "Le parc national de la Comoé est le plus grand du pays (patrimoine mondial de l'UNESCO)."),
+    ("Quelle mer borde la Côte d'Ivoire", "Le Golfe de Guinée, dans l'océan Atlantique."),
+    ("Quels pays sont voisins de la Côte d'Ivoire", "Le Ghana à l'est, le Burkina Faso et le Mali au nord, la Guinée et le Liberia à l'ouest."),
+    ("Quel est le plus grand barrage de Côte d'Ivoire", "Le barrage hydroélectrique de Kossou, sur le Bandama, est le plus important du pays."),
+    ("Quelle est la deuxième ville de Côte d'Ivoire", "Bouaké, au centre du pays, est la deuxième ville de Côte d'Ivoire."),
+    ("Quelle est la ville la plus peuplée de Côte d'Ivoire", "Abidjan, la capitale économique, est de loin la ville la plus peuplée (environ 6 millions d'habitants)."),
+    ("Quel est le point culminant de la Côte d'Ivoire", "Le mont Nimba, à la frontière guinéenne, culmine à 1 752 mètres."),
+]
+
+CORPUS["sciences"] = [
+    ("Quelle est la formule chimique de l'eau", "L'eau a pour formule H2O : deux atomes d'hydrogène et un atome d'oxygène."),
+    ("Quelle est la formule chimique du dioxyde de carbone", "Le dioxyde de carbone a pour formule CO2."),
+    ("Quel est le symbole chimique de l'or", "Le symbole de l'or est Au (du latin aurum)."),
+    ("Combien d'os a le corps humain", "Un adulte possède 206 os ; un bébé en a environ 300, dont certains fusionnent en grandissant."),
+    ("Quel est le plus grand organe du corps humain", "La peau est le plus grand organe du corps humain."),
+    ("Quel organe pompe le sang", "Le cœur pompe le sang dans tout le corps."),
+    ("Quel est le rôle des poumons", "Les poumons permettent les échanges gazeux : ils apportent l'oxygène au sang et rejettent le dioxyde de carbone."),
+    ("Combien de dents a un adulte", "Un adulte a 32 dents, dents de sagesse comprises."),
+    ("Quel est le groupe sanguin universel", "O négatif est le donneur universel ; AB positif est le receveur universel."),
+    ("Qu'est-ce que la photosynthèse", "La photosynthèse est le processus par lequel les plantes fabriquent leur matière avec la lumière du soleil : elles absorbent le CO2, libèrent de l'oxygène et produisent du glucose grâce à la chlorophylle."),
+    ("Qu'est-ce que la gravité", "La gravité est l'attraction mutuelle des masses. Sur Terre, elle donne un poids aux objets et les fait tomber à environ 9,8 m/s²."),
+    ("Quelle est la vitesse de la lumière", "La lumière se propage à environ 299 792 458 m/s dans le vide (environ 300 000 km/s)."),
+    ("Qui a découvert la gravitation", "Isaac Newton a formulé la loi de la gravitation universelle en 1687 ; Einstein l'a généralisée en 1915."),
+    ("Qu'est-ce qu'un atome", "Un atome est la plus petite unité d'un élément chimique : un noyau (protons et neutrons) entouré d'électrons."),
+    ("Quelles sont les planètes du système solaire", "Mercure, Vénus, Terre, Mars, Jupiter, Saturne, Uranus et Neptune (Pluton est classée planète naine depuis 2006)."),
+    ("Combien de planètes a le système solaire", "Huit planètes tournent autour du Soleil, plus des planètes naines comme Pluton."),
+    ("Quelle est la planète la plus proche du Soleil", "Mercure est la planète la plus proche du Soleil."),
+    ("Quelle est la planète la plus chaude du système solaire", "Vénus est la plus chaude (environ 465 °C) à cause de son effet de serre."),
+    ("Quelle est la plus grosse planète du système solaire", "Jupiter est la plus grande planète du système solaire."),
+    ("Qu'est-ce qu'une étoile", "Une étoile est une boule de gaz très chaude qui produit sa propre lumière par fusion nucléaire, comme le Soleil."),
+    ("Qu'est-ce qu'un trou noir", "Un trou noir est une région de l'espace dont la gravité est si intense que rien, pas même la lumière, ne peut s'en échapper."),
+    ("Qu'est-ce que l'ADN", "L'ADN (acide désoxyribonucléique) est la molécule qui porte l'information génétique de tous les êtres vivants, sous forme d'une double hélice."),
+    ("Qu'est-ce qu'une cellule", "La cellule est la plus petite unité vivante ; elle possède une membrane, un cytoplasme et, chez les eucaryotes, un noyau."),
+    ("Qu'est-ce que l'évolution", "L'évolution est la transformation des espèces au cours des générations par sélection naturelle, mutation et dérive génétique."),
+    ("Combien de chromosomes a l'être humain", "L'être humain possède 46 chromosomes, soit 23 paires."),
+    ("Qu'est-ce que l'effet de serre", "L'effet de serre est le piégeage par l'atmosphère d'une partie du rayonnement infrarouge de la Terre ; il garde la planète chaude, mais son intensification par les gaz émis par l'homme réchauffe le climat."),
+    ("Qu'est-ce que le changement climatique", "Le changement climatique est le réchauffement de la planète dû à l'accumulation de gaz à effet de serre (CO2, méthane), avec pour conséquences sécheresses, montée des eaux et événements extrêmes."),
+    ("Quelle est la différence entre météo et climat", "La météo décrit l'état de l'atmosphère à court terme (aujourd'hui, demain) ; le climat est la moyenne de ces états sur des décennies."),
+    ("Qu'est-ce que l'électricité", "L'électricité est un ensemble de phénomènes liés aux charges électriques, dont le déplacement des électrons dans un conducteur crée un courant."),
+    ("Quelle est l'unité de la tension électrique", "Le volt (V) mesure la tension ; l'ampère (A) mesure l'intensité et le watt (W) la puissance."),
+    ("Quelle est la loi d'Ohm", "U = R × I : la tension est égale à la résistance multipliée par l'intensité."),
+    ("Quelle est l'unité de mesure de l'énergie", "Le joule (J) est l'unité officielle ; le kilowattheure (kWh) sert pour l'électricité."),
+    ("Qu'est-ce que l'énergie renouvelable", "Une énergie renouvelable se reconstitue naturellement : solaire, éolien, hydraulique, biomasse, géothermie."),
+    ("Qu'est-ce que l'intelligence artificielle", "L'intelligence artificielle regroupe les techniques permettant à une machine d'accomplir des tâches qui demandent normalement l'intelligence humaine : reconnaître, comprendre, décider, apprendre."),
+    ("Qu'est-ce que l'apprentissage automatique", "Le machine learning (apprentissage automatique) consiste à faire apprendre à un programme des régularités à partir de données, au lieu de lui donner des règles écrites à la main."),
+    ("Qu'est-ce qu'un réseau de neurones", "Un réseau de neurones artificiel est un modèle composé de neurones formels reliés en couches : chaque liaison a un poids, ajusté automatiquement pendant l'entraînement."),
+    ("Quelle est la différence entre IA et robot", "Un robot est une machine physique ; l'IA est le logiciel qui lui donne des capacités de décision. Un robot peut fonctionner sans IA et une IA sans robot."),
+    ("Combien de temps la lumière du Soleil met-elle pour arriver sur Terre", "Environ 8 minutes et 20 secondes."),
+    ("Pourquoi le ciel est bleu", "Les molécules de l'atmosphère diffusent davantage les courtes longueurs d'onde (le bleu) que les longues : c'est la diffusion de Rayleigh."),
+    ("Pourquoi la mer est salée", "L'eau des rivières dissout les sels des roches et les transporte jusqu'à la mer, où ils s'accumulent ; l'évaporation laisse le sel sur place."),
+    ("Quel est l'état de l'eau à 0 degré", "À 0 °C, l'eau gèle ; elle bout à 100 °C au niveau de la mer."),
+    ("Qu'est-ce que la pression atmosphérique", "C'est le poids de l'air sur une surface ; au niveau de la mer elle vaut environ 1 013 hPa."),
+]
+
+CORPUS["maths"] = [
+    ("Combien font deux plus deux", "2 + 2 = 4."),
+    ("Qu'est-ce que le théorème de Pythagore", "Dans un triangle rectangle, le carré de l'hypoténuse est égal à la somme des carrés des deux autres côtés : a² + b² = c²."),
+    ("Qu'est-ce que pi", "Pi (π) est le rapport du périmètre d'un cercle à son diamètre : environ 3,14159."),
+    ("Quelle est la formule de l'aire d'un cercle", "Aire = π × rayon²."),
+    ("Quelle est la formule du périmètre d'un cercle", "Périmètre = 2 × π × rayon."),
+    ("Quelle est la formule de l'aire d'un rectangle", "Aire = longueur × largeur."),
+    ("Quelle est la formule de l'aire d'un triangle", "Aire = (base × hauteur) ÷ 2."),
+    ("Quelle est la formule du volume d'un cube", "Volume = côté³."),
+    ("Combien de centimètres dans un mètre", "1 mètre = 100 centimètres = 1 000 millimètres."),
+    ("Combien de mètres dans un kilomètre", "1 kilomètre = 1 000 mètres."),
+    ("Combien de grammes dans un kilogramme", "1 kilogramme = 1 000 grammes."),
+    ("Combien de secondes dans une heure", "1 heure = 60 minutes = 3 600 secondes."),
+    ("Combien de jours dans une année", "Une année compte 365 jours, ou 366 les années bissextiles, comme 2024 et 2028."),
+    ("Qu'est-ce qu'une année bissextile", "Une année bissextile compte 366 jours : on ajoute le 29 février pour rester aligné sur la révolution de la Terre. Elle revient tous les 4 ans."),
+    ("Qu'est-ce qu'un nombre premier", "Un nombre premier n'est divisible que par 1 et par lui-même : 2, 3, 5, 7, 11, 13…"),
+    ("Qu'est-ce qu'un pourcentage", "Un pourcentage exprime une proportion sur 100 : 25 % de 800 = 200."),
+    ("Quelle est la différence entre moyenne et médiane", "La moyenne additionne puis divise ; la médiane est la valeur du milieu quand on range les données, et résiste mieux aux valeurs extrêmes."),
+    ("Qu'est-ce qu'une fraction", "Une fraction représente une division : 3/4 signifie 3 divisé par 4, ou trois parts sur quatre."),
+    ("Comment calculer une vitesse", "Vitesse = distance ÷ temps. Exemple : 120 km en 2 h = 60 km/h."),
+]
+
+CORPUS["histoire"] = [
+    ("Quel est le jour de l'indépendance de la Côte d'Ivoire", "La Côte d'Ivoire est devenue indépendante le 7 août 1960, sous la présidence de Félix Houphouët-Boigny."),
+    ("Qui est Félix Houphouët-Boigny", "Félix Houphouët-Boigny (1905-1993) a été le premier président de la Côte d'Ivoire indépendante et a gouverné de 1960 à sa mort."),
+    ("Qui est le fondateur de la Côte d'Ivoire", "Le père de l'indépendance ivoirienne est Félix Houphouët-Boigny."),
+    ("Quelle année a eu la seconde guerre mondiale", "La Seconde Guerre mondiale s'est déroulée de 1939 à 1945."),
+    ("Quelle année a eu la première guerre mondiale", "La Première Guerre mondiale s'est déroulée de 1914 à 1918."),
+    ("Qui était Napoléon Bonaparte", "Napoléon Bonaparte (1769-1821), général puis empereur des Français, a dominé l'Europe de 1799 à 1815."),
+    ("Qui était Nelson Mandela", "Nelson Mandela (1918-2013) a lutté contre l'apartheid, été emprisonné 27 ans, puis est devenu le premier président noir de l'Afrique du Sud en 1994, prix Nobel de la paix."),
+    ("Qui était Patrice Lumumba", "Patrice Lumumba (1925-1961) a été le premier Premier ministre du Congo indépendant, assassiné en 1961 ; il est un symbole du panafricanisme."),
+    ("Qui était Thomas Sankara", "Thomas Sankara (1949-1987), président du Burkina Faso de 1983 à 1987, est une figure de la révolution africaine et de la lutte contre l'impérialisme."),
+    ("Qui était Kwame Nkrumah", "Kwame Nkrumah (1909-1972) a conduit le Ghana à l'indépendance en 1957 et défendu l'unité africaine."),
+    ("Qui était Mehdi Ben Barka", "Homme politique marocain (1920-1965), militant tiers-mondiste, disparu à Paris en 1965."),
+    ("Quand les hommes ont marché sur la Lune", "Le 21 juillet 1969, Neil Armstrong et Buzz Aldrin y ont marché (mission Apollo 11)."),
+    ("Qui a construit les pyramides d'Égypte", "Les pyramides de Gizeh ont été construites il y a environ 4 500 ans, sous l'Ancien Empire égyptien (pharaon Khéops pour la grande pyramide)."),
+    ("Quelle est la civilisation la plus ancienne", "Les premières civilisations apparaissent en Mésopotamie, en Égypte, dans la vallée de l'Indus et en Chine, entre 3 500 et 2 000 avant notre ère."),
+    ("Quand est tombé le mur de Berlin", "Le mur de Berlin est tombé le 9 novembre 1989."),
+    ("Qui a découvert l'Amérique", "Christophe Colomb atteint l'Amérique en 1492 ; les Vikings y étaient arrivés bien avant, et d'autres peuples y vivaient depuis des millénaires."),
+    ("Qui a écrit la déclaration des droits de l'homme", "La Déclaration des droits de l'homme et du citoyen a été adoptée en France le 26 août 1789 ; la Déclaration universelle de l'ONU date de 1948."),
+    ("Quand a eu lieu la traite négrière", "La traite atlantique, du 16e au 19e siècle, a déporté environ 12 millions d'Africains ; elle est abolie en France en 1848."),
+    ("Quelle est l'histoire de l'empire du Mali", "L'empire du Mali (13e-16e siècle) fut l'un des plus grands d'Afrique de l'Ouest, avec des empereurs comme Soundiata Keïta et Mansa Moussa, et des villes savantes comme Tombouctou."),
+    ("Qui était Chimurenga", "Le nom donné aux luttes de libération nationale au Zimbabwe ; ne pas confondre avec une personne."),
+    ("Quel est le plus ancien pays du monde", "L'Égypte, la Chine, l'Iran (Perse), la Grèce et l'Arménie comptent parmi les plus anciens États continus ; l'Égypte est souvent citée la première."),
+    ("Quand est-ce que la Côte d'Ivoire a eu la guerre civile", "La crise politique de 2002-2011 a divisé le pays, avec un conflit armé en 2002 puis la crise post-électorale de 2010-2011."),
+]
+
+CORPUS["langue"] = [
+    ("Comment dit-on bonjour en anglais", "En anglais, « bonjour » se dit « hello » (ou « good morning » le matin)."),
+    ("Comment dit-on bonjour en espagnol", "« Hola » ou « buenos días »."),
+    ("Comment dit-on bonjour en allemand", "« Hallo » ou « Guten Tag »."),
+    ("Comment dit-on merci en anglais", "« thank you » (prononcé thanque you)."),
+    ("Comment dit-on merci en espagnol", "« gracias »."),
+    ("Comment dit-on je ne sais pas en anglais", "« I don't know »."),
+    ("Comment dit-on au revoir en anglais", "« goodbye », ou « bye » dans le langage courant."),
+    ("Comment dit-on bonjour en dioula", "En dioula (jula), on se salue par « i ni ce » (bonjour / merci de ta peine) et « i ni su » le soir."),
+    ("Comment dit-on bonjour en baoulé", "En baoulé, on dit « a kwaba » pour accueillir, et « man moh » pour saluer le matin."),
+    ("Comment dit-on bonjour en sénoufo", "En sénoufo, la salutation courante est « sé fala » ou « m'baï » selon les variantes ; le sénoufo est parlé au nord de la Côte d'Ivoire."),
+    ("Que veut dire i ni ce", "« I ni ce » est une salutation dioula qui signifie « bonjour » ou « merci de ta peine » ; on répond « nba » ou « i ni ce »."),
+    ("Qu'est-ce qu'un synonyme", "Un synonyme est un mot de sens très proche d'un autre (« content » et « heureux »)."),
+    ("Qu'est-ce qu'un antonyme", "Un antonyme est un mot de sens contraire (« chaud » et « froid »)."),
+    ("Qu'est-ce qu'un homonyme", "Deux homonymes se prononcent ou s'écrivent pareil mais ont des sens différents (« ver », « vers », « vert »)."),
+    ("Qu'est-ce qu'un verbe", "Le verbe exprime une action ou un état et se conjugue selon le temps, la personne et le mode."),
+    ("Qu'est-ce qu'un adjectif", "L'adjectif qualifie un nom ou un pronom et s'accorde en genre et en nombre avec lui."),
+    ("Qu'est-ce qu'un adverbe", "L'adverbe modifie le sens d'un verbe, d'un adjectif ou d'un autre adverbe, et reste invariable."),
+    ("Qu'est-ce qu'un sujet", "Le sujet est l'être ou la chose qui fait l'action du verbe ; le verbe s'accorde avec lui."),
+    ("Quels sont les temps du passé en français", "Passé composé, imparfait, plus-que-parfait, passé simple, passé antérieur, passé récent."),
+    ("Quelle est la différence entre imparfait et passé composé", "L'imparfait décrit une situation ou une habitude (« je mangeais ») ; le passé composé raconte une action terminée (« j'ai mangé »)."),
+    ("Quand écrit-on a et à", "« a » est le verbe avoir (« il a faim ») ; « à » est une préposition (« je vais à Korhogo »). On vérifie en changeant le temps : « il avait »."),
+    ("Quand écrit-on son et sont", "« son » est un possessif (« son livre ») ; « sont » est le verbe être (« ils sont là »)."),
+    ("Quand écrit-on ou et où", "« ou » exprime un choix (« pain ou riz ») ; « où » indique un lieu (« où vas-tu ? »)."),
+    ("Quand écrit-on ce et se", "« ce » désigne (« ce livre ») ; « se » est un pronom réfléchi (« il se lave »)."),
+    ("Quand écrit-on leur et leurs", "« leur » devant un verbe est invariable (« je leur parle ») ; « leurs » est un possessif pluriel (« leurs amis »)."),
+    ("Quel est le pluriel des mots en al", "Les mots en -al font -aux au pluriel (cheval → chevaux), sauf bals, carnavals, festivals, régals, récitals."),
+    ("Quelle est la règle de l'accord du participe passé", "Avec être, le participe passé s'accorde avec le sujet ; avec avoir, il s'accorde avec le complément d'objet direct placé avant le verbe."),
+    ("Combien de temps de conjugaison y a-t-il en français", "Le français compte six modes et de nombreux temps ; à l'indicatif : présent, imparfait, futur, passé simple, passé composé, plus-que-parfait, futur antérieur, passé antérieur."),
+    ("Qu'est-ce qu'une figure de style", "Une figure de style est un procédé d'expression : comparaison, métaphore, hyperbole, anaphore, personnification…"),
+    ("Qu'est-ce qu'une métaphore", "La métaphore est une comparaison sans outil de comparaison : « cet homme est un lion »."),
+    ("Combien de lettres a l'alphabet français", "L'alphabet français compte 26 lettres."),
+    ("Quelles sont les voyelles en français", "Les voyelles de base sont a, e, i, o, u, y (parfois considéré comme semi-voyelle)."),
+    ("Qu'est-ce que le subjonctif", "Le subjonctif exprime le souhait, le doute ou la nécessité (« il faut que tu viennes »)."),
+]
+
+CORPUS["societe"] = [
+    ("Qu'est-ce que la démocratie", "La démocratie est un régime où le pouvoir vient du peuple, exercé par le vote, avec séparation des pouvoirs et respect des libertés."),
+    ("Qu'est-ce que l'ONU", "L'Organisation des Nations unies, créée en 1945, regroupe 193 États pour maintenir la paix, défendre les droits humains et favoriser le développement."),
+    ("Qu'est-ce que l'Union africaine", "L'Union africaine, créée en 2002 et basée à Addis-Abeba, regroupe les États africains pour l'intégration et la paix sur le continent."),
+    ("Qu'est-ce que la CEDEAO", "La Communauté économique des États de l'Afrique de l'Ouest, fondée en 1975, favorise l'intégration économique régionale ; son siège est à Abuja."),
+    ("Qu'est-ce que la BCEAO", "La Banque centrale des États de l'Afrique de l'Ouest émet le franc CFA et gère la politique monétaire de huit pays, dont la Côte d'Ivoire."),
+    ("Qu'est-ce que le PIB", "Le produit intérieur brut mesure la valeur totale des biens et services produits dans un pays pendant une année."),
+    ("Qu'est-ce que l'inflation", "L'inflation est la hausse générale et durable des prix, qui réduit le pouvoir d'achat."),
+    ("Qu'est-ce que le chômage", "Le chômage désigne les personnes sans emploi qui en cherchent un et sont disponibles."),
+    ("Qu'est-ce que le développement durable", "Un développement qui répond aux besoins du présent sans compromettre ceux des générations futures : économie, social et environnement."),
+    ("Qu'est-ce que l'égalité des sexes", "Le principe que les femmes et les hommes ont les mêmes droits, chances et responsabilités dans tous les domaines."),
+    ("Qu'est-ce que les droits de l'homme", "Des droits fondamentaux reconnus à toute personne, sans distinction : dignité, liberté, sûreté, expression, éducation, santé."),
+    ("Qu'est-ce qu'une ONG", "Une organisation non gouvernementale est une association indépendante des États, à but non lucratif, qui agit dans l'humanitaire, l'environnement, la santé…"),
+    ("Qu'est-ce que la justice", "La justice est à la fois une valeur (le juste) et une institution chargée de trancher les conflits selon les règles de droit."),
+    ("Qu'est-ce que la constitution", "La constitution est la loi fondamentale d'un État : elle organise les pouvoirs et garantit les droits des citoyens."),
+    ("Quel est le rôle d'un président", "Un président est le chef de l'État : il représente le pays, désigne et coordonne l'action du gouvernement selon la constitution."),
+]
+
+CORPUS["tech"] = [
+    ("Qu'est-ce qu'un ordinateur", "Une machine programmable qui traite des données selon des instructions : processeur, mémoire, stockage, entrées/sorties."),
+    ("Qu'est-ce qu'un processeur", "Le processeur (CPU) exécute les instructions d'un programme ; sa vitesse se mesure en gigahertz et son nombre de cœurs compte aussi."),
+    ("Quelle est la différence entre RAM et disque dur", "La RAM est la mémoire de travail rapide mais effacée à l'arrêt ; le disque (dur ou SSD) conserve les fichiers sans courant."),
+    ("Qu'est-ce qu'un système d'exploitation", "Le logiciel qui gère le matériel et les programmes : Windows, macOS, Linux, Android, iOS."),
+    ("Qu'est-ce qu'internet", "Internet est le réseau mondial qui relie des millions d'ordinateurs et permet le web, la messagerie, les appels…"),
+    ("Quelle est la différence entre internet et le web", "Internet est l'infrastructure du réseau ; le web est un service qui y circule (les pages et sites)."),
+    ("Qu'est-ce qu'une adresse IP", "Un identifiant numérique attribué à chaque appareil connecté à un réseau, pour lui permettre de communiquer."),
+    ("Qu'est-ce que le HTTPS", "La version sécurisée du protocole web : les échanges sont chiffrés (le cadenas dans le navigateur)."),
+    ("Qu'est-ce qu'un mot de passe sûr", "Au moins 12 caractères, mélange de lettres, chiffres et symboles, unique par site, et géré avec un gestionnaire ou la double authentification."),
+    ("Qu'est-ce qu'un virus informatique", "Un programme malveillant qui se propage et peut voler des données ou perturber le système. Ne jamais ouvrir une pièce jointe douteuse."),
+    ("Qu'est-ce que le phishing", "L'hameçonnage : un faux message ou site qui se fait passer pour une source fiable afin de voler identifiants ou argent."),
+    ("Qu'est-ce que le cloud", "Le stockage et les services fournis sur des serveurs distants accessibles par internet, au lieu d'un disque local."),
+    ("Qu'est-ce qu'un algorithme", "Une suite finie et logique d'opérations qui résout un problème ou exécute une tâche."),
+    ("Qu'est-ce que le code source", "Le texte du programme écrit par le développeur dans un langage de programmation, avant compilation ou exécution."),
+    ("Qu'est-ce que Python", "Un langage de programmation lisible et polyvalent, très utilisé en science des données, en IA et pour l'apprentissage."),
+    ("Qu'est-ce que le HTML", "Le langage de balisage qui structure les pages web (titres, paragraphes, liens, images)."),
+    ("Qu'est-ce que le CSS", "Le langage qui gère l'apparence des pages web : couleurs, tailles, mise en page, animations."),
+    ("Qu'est-ce que JavaScript", "Le langage de programmation des navigateurs, qui rend les pages interactives ; il sert aussi côté serveur avec Node.js."),
+    ("Qu'est-ce qu'une base de données", "Un ensemble organisé de données consultables, géré par un système comme SQLite, MySQL ou PostgreSQL, avec un langage comme SQL."),
+    ("Qu'est-ce que l'open source", "Un logiciel dont le code source est publié, utilisable, modifiable et redistribuable librement."),
+    ("Qu'est-ce que le Wi-Fi", "Une technologie de réseau local sans fil, qui relie les appareils à internet via une box ou un routeur."),
+    ("Qu'est-ce que la 5G", "La cinquième génération de réseau mobile, plus rapide et avec moins de latence que la 4G."),
+    ("Quelle est la différence entre 4G et 5G", "La 5G offre des débits plus élevés et une latence plus faible, adaptée aux objets connectés et à la vidéo."),
+    ("Qu'est-ce que l'intelligence artificielle générative", "Une IA capable de produire du texte, des images, du son ou du code à partir d'une consigne, grâce à des modèles géants entraînés sur d'immenses données."),
+    ("Qu'est-ce que le big data", "Le traitement de volumes de données trop gros ou trop rapides pour les outils classiques, pour en extraire des tendances."),
+    ("Qu'est-ce que la blockchain", "Un registre partagé et inaltérable, organisé en blocs chaînés, utilisé notamment par les cryptomonnaies."),
+    ("Qu'est-ce qu'une cryptomonnaie", "Une monnaie numérique décentralisée utilisant la cryptographie, comme le bitcoin ; sa valeur est très volatile."),
+    ("Qu'est-ce que l'énergie solaire photovoltaïque", "Transformer directement la lumière du Soleil en électricité grâce à des panneaux de cellules en silicium."),
+]
+
+CORPUS["culinaire"] = [
+    ("Qu'est-ce que le garba", "Le garba est un plat ivoirien très populaire à Abidjan : du thon frit accompagné de pâte d'attiéké, avec oignon, tomate et piment."),
+    ("Qu'est-ce que l'attiéké", "L'attiéké est une semoule de manioc fermentée, cuite à la vapeur, base du garba et accompagnement traditionnel en Côte d'Ivoire."),
+    ("Qu'est-ce que l'alloco", "L'alloco, ce sont des bananes plantains mûres frites, servies avec une sauce tomate-oignons, souvent avec du poisson grillé."),
+    ("Qu'est-ce que le kedjenou", "Un plat traditionnel ivoirien, à base de poulet mijoté à l'étouffée avec tomates, oignons, aubergines et épices, sans eau ajoutée."),
+    ("Qu'est-ce que le foutou", "Le foutou est une pâte élastique de banane plantain et/ou de manioc, pilée et servie avec une sauce, souvent en Côte d'Ivoire."),
+    ("Qu'est-ce que le tôh", "Le tôh est une pâte de maïs (ou de mil) consommée en Afrique de l'Ouest, façon polenta, servie avec une sauce gluante."),
+    ("Qu'est-ce que l'akassa", "L'akassa est une pâte fermentée de maïs, enveloppée dans des feuilles et mangée en accompagnement ou au petit-déjeuner."),
+    ("Qu'est-ce que le bissap", "Le bissap est une boisson d'hibiscus, rouge, sucrée, très populaire en Afrique de l'Ouest."),
+    ("Qu'est-ce que le gingembre", "Le gingembre est un rhizome aromatique et piquant ; on en fait en Afrique de l'Ouest une boisson chaude ou fraîche tonifiante."),
+    ("Quel est le plat national ivoirien", "Il n'y a pas de plat national officiel, mais le garba et l'attiéké sont les plus emblématiques ; le kedjenou et le foutou sont aussi très cités."),
+    ("Qu'est-ce que le jollof rice", "Un plat de riz mijoté à la sauce tomate et aux épices, très populaire en Afrique de l'Ouest, surtout au Nigeria, au Ghana et au Sénégal."),
+    ("Qu'est-ce que le mafé", "Le mafé est un ragoût à la pâte d'arachide, populaire au Sénégal et au Mali, souvent avec du bœuf, du poulet ou du poisson."),
+    ("Qu'est-ce que le thieboudienne", "Un plat sénégalais de riz au poisson à la sauce tomate, considéré comme le plat national du Sénégal."),
+    ("Qu'est-ce que l'huile de palme rouge", "Une huile obtenue à partir de la pulpe du fruit du palmier à huile, riche en bêta-carotène, très utilisée dans les sauces en Afrique de l'Ouest."),
+    ("Comment conserver les aliments sans frigo", "Les sécher, les saler, les fumer, les mariner, les mettre en conserve ou les stocker dans un endroit frais et sec, à l'abri du soleil."),
+    ("Quels sont les aliments riches en protéines", "Les œufs, la viande, le poisson, les légumineuses (niébé, soja, lentilles), les arachides, le lait et le fromage."),
+    ("Quels sont les aliments riches en énergie", "Le riz, le maïs, le manioc, l'igname, la banane plantain, le mil et le sorgho sont riches en glucides ; l'arachide et l'huile apportent du gras."),
+    ("Quel est le rôle des vitamines", "Les vitamines sont indispensables en petites quantités au fonctionnement de l'organisme : la vitamine C au système immunitaire, la D aux os, la A à la vue."),
+    ("Qu'est-ce qu'une alimentation équilibrée", "Des féculents, beaucoup de légumes et de fruits, des protéines, peu de sucres ajoutés, de sel et de graisses saturées, et beaucoup d'eau."),
+    ("Combien de litres d'eau boire par jour", "Environ 1,5 à 2 litres, davantage par forte chaleur ou en cas d'effort ; il s'agit d'un ordre de grandeur."),
+]
+
+CORPUS["sante"] = [
+    ("Qu'est-ce que le paludisme", "Le paludisme (malaria) est une maladie parasitaire transmise par la piqûre d'un moustique anophèle femelle ; fixtures, fièvre, maux de tête. Il se prévient par la moustiquaire imprégnée et se traite à l'hôpital."),
+    ("Comment prévenir le paludisme", "Dormir sous une moustiquaire imprégnée, éliminer les eaux stagnantes, porter des vêtements couvrants, utiliser des répulsifs, consulter au moindre symptôme."),
+    ("Qu'est-ce que le diabète", "Une maladie où le taux de sucre dans le sang est trop élevé : type 1 (le pancréas ne produit plus d'insuline) et type 2 (résistance à l'insuline), le plus fréquent."),
+    ("Qu'est-ce que le choléra", "Une infection intestinale aiguë due à une bactérie véhiculée par l'eau souillée, qui provoque diarrhées profuses et déshydratation : elle se traite vite à l'hôpital."),
+    ("Qu'est-ce que la fièvre typhoïde", "Une infection bactérienne (Salmonella typhi) transmise par l'eau et les aliments souillés, avec fièvre prolongée et troubles digestifs."),
+    ("Comment traiter la déshydratation", "Boire de l'eau additionnée de sels et de sucre (solution de réhydratation orale) par petites gorgées, et consulter si les symptômes persistent, surtout chez l'enfant."),
+    ("Qu'est-ce que le VIH", "Le virus de l'immunodéficience humaine affaiblit le système immunitaire et peut conduire au sida ; il se transmet par le sang, rapport non protégé et de la mère à l'enfant. Les traitements permettent de vivre longtemps."),
+    ("Comment se protéger du VIH", "Préservatif, dépistage régulier, traitement des personnes infectées, précautions avec le sang et grossesse suivie."),
+    ("Quel est le signe d'une urgence médicale", "Douleur thoracique, difficulté à respirer, perte de conscience, convulsions, saignement abondant, accident : appelez immédiatement les secours."),
+    ("Qu'est-ce que la tension artérielle", "La pression du sang dans les artères ; chez l'adulte, elle est dite élevée au-dessus de 140/90 mmHg, facteur de risque cardiovasculaire."),
+    ("Comment rester en bonne santé", "Bouger régulièrement, bien manger, dormir assez, boire de l'eau, éviter le tabac et l'excès d'alcool, se laver les mains et faire des contrôles médicaux."),
+    ("Qu'est-ce que le vaccin", "Un produit qui entraîne le système immunitaire à reconnaître un agent infectieux sans provoquer la maladie, afin de protéger ensuite contre elle."),
+    ("Comment se laver les mains correctement", "Avec du savon pendant au moins 20 secondes, en frottant paumes, dos, entre les doigts et sous les ongles, puis en rinçant et séchant."),
+    ("Qu'est-ce que l'anémie", "Une diminution du sang ou de l'hémoglobine, souvent par manque de fer : fatigue, pâleur, essoufflement. Le niébé, l'arachide et le foie apportent du fer."),
+    ("Combien de temps faut-il dormir", "Un adulte a besoin de 7 à 9 heures de sommeil par nuit, un enfant davantage (9 à 12 heures)."),
+]
+
+CORPUS["animaux"] = [
+    ("Quel est le plus grand animal du monde", "La baleine bleue est le plus grand animal ayant jamais vécu : jusqu'à 30 mètres et 150 tonnes."),
+    ("Quel est le plus grand animal terrestre", "L'éléphant d'Afrique, qui peut atteindre 4 mètres au garrot et 6 tonnes."),
+    ("Quel est l'animal le plus rapide", "Le guépard est le plus rapide sur terre (110 km/h) ; le faucon pèlerin atteint 390 km/h en piqué."),
+    ("Quel est l'animal le plus dangereux du monde", "Le moustique, à cause des maladies qu'il transmet, est statistiquement l'animal le plus meurtrier pour l'homme."),
+    ("Combien de pattes a une araignée", "Une araignée possède huit pattes (les insectes en ont six)."),
+    ("Quels animaux sont des mammifères", "Les mammifères ont des poils et allaitent leurs petits : l'homme, la chèvre, l'éléphant, la baleine, la chauve-souris…"),
+    ("La chauve-souris est-elle un oiseau", "Non, c'est un mammifère : elle a des poils, allaite ses petits et vole grâce à une membrane, pas des plumes."),
+    ("Quel est le plus grand mammifère d'Afrique", "L'éléphant d'Afrique. Le plus grand de tous les mammifères est la baleine bleue."),
+    ("Combien d'espèces d'oiseaux existent", "Environ 11 000 espèces d'oiseaux sont décrites."),
+    ("Quel animal vit le plus longtemps", "Certaines tortues géantes et certains requins du Groenland peuvent dépasser 150 à 400 ans ; l'éponge et la méduse Turritopsis peuvent défier le vieillissement."),
+    ("Comment les abeilles produisent le miel", "Les butineuses récoltent le nectar des fleurs, le transforment dans leur jabot et le déposent dans les alvéoles, où l'évaporation et des enzymes donnent le miel."),
+    ("Pourquoi les abeilles sont importantes", "En butinant, elles pollinisent les cultures : une grande partie de notre alimentation dépend d'elle."),
+    ("Quel est le rôle des arbres", "Ils produisent de l'oxygène, absorbent du CO2, retiennent les sols, régulent l'eau et abritent la biodiversité."),
+    ("Qu'est-ce que la biodiversité", "La diversité des espèces, des écosystèmes et des gènes : elle rend la nature plus résiliente."),
+    ("Quelle est la différence entre crocodile et caïman", "Le crocodile a un museau pointu et le quatrième croc inférieur visible ; le caïman a un museau plus large et arrondi et vit surtout en Amérique du Sud."),
+    ("Quel est le plus grand félin du monde", "Le tigre est le plus grand félidé sauvage ; le lion est le plus grand félidé social."),
+]
+
+CORPUS["sport"] = [
+    ("Quel est le sport le plus populaire du monde", "Le football, pratiqué dans plus de 200 pays, est le sport le plus populaire."),
+    ("Combien de joueurs dans une équipe de football", "Onze joueurs sur le terrain, dont un gardien de but ; les remplaçants varient selon les compétitions."),
+    ("Combien de temps dure un match de football", "Deux mi-temps de 45 minutes, plus les arrêts de jeu et les prolongations éventuelles."),
+    ("Combien de joueurs dans une équipe de basket", "Cinq joueurs par équipe sur le terrain."),
+    ("Qui est Lionel Messi", "Lionel Messi, né en 1987 en Argentine, est l'un des plus grands footballeurs de l'histoire : record de Ballons d'or (8) et champion du monde 2022."),
+    ("Qui est Cristiano Ronaldo", "Cristiano Ronaldo, né en 1985 au Portugal, attaquant vedette, cinq Ballons d'or et plus de 900 buts en carrière."),
+    ("Qui est Didier Drogba", "Didier Drogba, né en 1978 à Abidjan, est la légende du football ivoirien : vainqueur de la Ligue des champions 2012 avec Chelsea et une Ligue des champions africaine 2015 avec Al Ahly, ancien capitaine des Éléphants."),
+    ("Quels sont les surnoms de l'équipe de Côte d'Ivoire de football", "Les Éléphants. La sélection a remporté la CAN en 1992, 2015 et 2024."),
+    ("Combien de fois la Côte d'Ivoire a gagné la CAN", "Trois fois : 1992 au Sénégal, 2015 en Guinée équatoriale et 2024 à domicile."),
+    ("Combien de Coupes du monde de football l'Afrique a gagné", "Aucune à ce jour ; le meilleur résultat reste deux quarts de finale de rang (Cameroun 1990, Sénégal 2002) et le Maroc, demi-finaliste en 2022, est la meilleure performance africaine."),
+    ("Qui est Yaya Touré", "Yaya Touré, frère de Kolo Touré, ancien milieu de Manchester City et des Éléphants, élu meilleur joueur d'Afrique en 2011 et 2012."),
+    ("Qui est Abedi Pelé", "Abedi Ayew Pelé, Ghanéen, meilleur joueur d'Afrique 1991 à 1993, figure de l'OM et de la CAN 1992."),
+    ("Combien de temps dure un tour du monde en avion", "Sans escale, un avion de ligne met environ 45 à 50 heures avec ravitaillements ; en tenant compte des escales, un à deux jours."),
+    ("Qu'est-ce que la récupération sportive", "L'ensemble des pratiques qui aident le corps à reconstituer ses réserves : sommeil, hydratation, alimentation, étirements, repos."),
+    ("Combien de temps doit durer un échauffement", "Environ 10 à 20 minutes : cardio léger, mobilité articulaire, puis mouvements spécifiques au sport."),
+]
+
+CORPUS["culture"] = [
+    ("Qui a écrit les Misérables", "Victor Hugo, publié en 1862."),
+    ("Qui a écrit le Petit Prince", "Antoine de Saint-Exupéry, en 1943."),
+    ("Qui a écrit une si longue lettre", "Mariama Bâ, écrivaine sénégalaise, en 1979."),
+    ("Qui a écrit l'Enfant noir", "Camara Laye, écrivain guinéen, en 1953."),
+    ("Qui a écrit le Monde s'effondre", "Chinua Achebe, écrivain nigérian, en 1958 (Things Fall Apart)."),
+    ("Qui est Ahmadou Kourouma", "Écrivain ivoirien (1927-2003), auteur des Soleils des indépendances et d'Allah n'est pas obligé, prix Renaudot."),
+    ("Qui est Bernard Dadié", "Écrivain et homme politique ivoirien (1916-2019), auteur de Climbié et patriarche des lettres ivoiriennes."),
+    ("Qui est Wole Soyinka", "Écrivain nigérian, premier Africain noir prix Nobel de littérature (1986)."),
+    ("Qui a peint la Joconde", "Léonard de Vinci, au début du 16e siècle ; le tableau est exposé au Louvre."),
+    ("Qui a sculpté le David", "Michel-Ange, entre 1501 et 1504, à Florence."),
+    ("Quel est le plus grand musée du monde", "Le Louvre à Paris est le plus visité ; le musée de l'Ermitage possède la plus grande collection."),
+    ("Qu'est-ce que le zouglou", "Un genre musical ivoirien né à Abidjan dans les années 1990, mêlant revendications sociales et humour, avec des groupes comme Magic System."),
+    ("Qu'est-ce que le coupé-décalé", "Un courant musical et de danse ivoirien apparu dans les années 2000, né dans la diaspora parisienne, incarné par Douk Saga, DJ Arafat, A'Salfo."),
+    ("Qui est DJ Arafat", "Ange Didier Houon, dit DJ Arafat (1986-2019), chanteur ivoirien star du coupé-décalé, surnommé « Yorobo », mort dans un accident de moto."),
+    ("Qu'est-ce que le magic system", "Groupe ivoirien de zouglou formé en 1996, célèbre pour « Premier Gaou » et « A'Icha », ambassadeurs de la musique ivoirienne."),
+    ("Qu'est-ce que le raï", "Un genre musical algérien, mêlant chant populaire et influences modernes, avec des artistes comme Khaled."),
+    ("Qu'est-ce que la rumba congolaise", "Un des grands styles africains, né dans les années 1940-1950 au Congo, inscrit au patrimoine immatériel de l'UNESCO en 2021."),
+    ("Quel est le groupe de reggae le plus connu", "Bob Marley and the Wailers, qui a fait connaître le reggae dans le monde entier."),
+    ("Qui est Fela Kuti", "Musicien nigérian (1938-1997), inventeur de l'afrobeat, figure de la contestation politique."),
+    ("Qu'est-ce que la capoeira", "Un art martial afro-brésilien mêlant danse, musique et acrobaties, hérité des esclaves africains au Brésil."),
+    ("Qu'est-ce que le cinéma africain", "Un cinéma né avec les indépendances, marqué par Ousmane Sembène (Sénégal), Souleymane Cissé (Mali), et le FESPACO de Ouagadougou."),
+    ("Qui est Ousmane Sembène", "Écrivain et réalisateur sénégalais (1923-2007), considéré comme le père du cinéma africain (« La Noire de… », « Mandabi »)."),
+    ("Qu'est-ce que le FESPACO", "Le Festival panafricain du cinéma et de la télévision de Ouagadougou, créé en 1969, la plus grande vitrine du cinéma africain."),
+    ("Qu'est-ce que le patrimoine mondial de l'UNESCO", "Une liste de sites naturels et culturels d'une valeur exceptionnelle, protégés par la convention de 1972."),
+    ("Quels sites ivoiriens sont au patrimoine mondial", "Le parc national de Taï, la réserve de la Comoé, le parc national du mont Nimba (partagé), la ville historique de Grand-Bassam et les mosquées de style soudanais du Nord."),
+    ("Qu'est-ce que la fête des ignames", "Une fête traditionnelle de la fin des récoltes, célébrée notamment chez les Abouré, les Agni et dans le Nord ivoirien."),
+    ("Qu'est-ce que l'abissa", "Une danse traditionnelle akan, pratiquée lors des funérailles et des grandes cérémonies en Côte d'Ivoire."),
+    ("Qu'est-ce que le masque Zaouli", "Une danse et un masque de la région de Guro (centre-ouest ivoirien), inscrite au patrimoine immatériel de l'UNESCO en 2017."),
+    ("Qu'est-ce que le Goli", "Une mascarade et un culte akan (Baoulé), avec masques et musique, inscrit au patrimoine immatériel par l'UNESCO."),
+    ("Qu'est-ce que le bilan", "Ne pas confondre : le bilan est un document comptable ; pour la danse akan, voir le Goli."),
+]
+
+CORPUS["philo"] = [
+    ("Qu'est-ce que la philosophie", "La philosophie est la recherche rationnelle du sens et de la vérité : elle interroge les fondements de la connaissance, de l'action et de la morale."),
+    ("Qui était Socrate", "Philosophe grec (vers 470-399 av. J.-C.), il enseignait par le dialogue et le questionnement ; il fut condamné à boire la ciguë."),
+    ("Qui était Platon", "Élève de Socrate et maître d'Aristote, il a fondé l'Académie et développé la théorie des Idées."),
+    ("Qui était Aristote", "Philosophe grec (384-322 av. J.-C.), fondateur du Lycée, il a travaillé la logique, la physique, l'éthique et la politique."),
+    ("Qu'est-ce que le stoïcisme", "Une école philosophique antique qui enseigne à distinguer ce qui dépend de nous de ce qui n'en dépend pas, pour garder la sérénité."),
+    ("Qu'est-ce que l'ubuntu", "Une notion africaine de philosophie sociale : « je suis parce que nous sommes » — l'humain se construit par et pour les autres."),
+    ("Qu'est-ce que la liberté", "La capacité d'agir selon sa propre volonté, dans les limites du respect des droits d'autrui et des lois."),
+    ("Qu'est-ce que la conscience", "La connaissance que l'on a de soi, de ses pensées et du monde, et la capacité de juger moralement."),
+    ("Qu'est-ce que la justice sociale", "La répartition équitable des ressources, des chances et des droits entre les membres d'une société."),
+    ("Qu'est-ce que le bonheur", "Un état durable de satisfaction et d'équilibre, distinct du plaisir immédiat ; il dépend du sens, des liens et de la santé."),
+]
+
+CORPUS["proverbes"] = [
+    ("Un proverbe africain sur la patience", "« La patience est un arbre dont la racine est amère, mais les fruits sont doux. »"),
+    ("Un proverbe africain sur l'union", "« Tout seul, on va plus vite ; ensemble, on va plus loin. » Proche : « Les mains réunies font plus que les doigts séparés. »"),
+    ("Un proverbe africain sur le village et l'enfant", "« Il faut tout un village pour élever un enfant. »"),
+    ("Un proverbe africain sur la sagesse", "« Un vieillard qui meurt, c'est une bibliothèque qui brûle. » (attribué à Amadou Hampâté Bâ)"),
+    ("Un proverbe africain sur le temps", "« Le temps est le meilleur des médecins, mais le pire des geôliers. » Autre : « Ne confonds pas la vitesse avec la hâte. »"),
+    ("Un proverbe africain sur l'effort", "« Ce que tu n'as pas planté, tu ne le récolteras pas. »"),
+    ("Un proverbe africain sur l'écoute", "« Celui qui écoute ne perd rien. »"),
+    ("Un proverbe ivoirien", "« La tortue ne va pas à la fête du léopard sans motif. »"),
+]
+
+CORPUS["quotidien"] = [
+    ("Comment économiser de l'argent", "Fixer un budget, noter ses dépenses, payer d'abord l'épargne, éviter les crédits inutiles, acheter en gros et réduire l'énergie gaspillée."),
+    ("Comment trouver un emploi", "Écrire un CV court et vrai, cibler les entreprises, s'appuyer sur son réseau, se présenter correctement, se préparer à l'entretien et relancer sans harceler."),
+    ("Comment rédiger un CV", "Une page, coordonnées claires, une phrase de profil, expériences avec résultats chiffrés, formations, compétences, langues ; pas de fautes."),
+    ("Comment créer une petite entreprise", "Identifier un besoin, vérifier la demande, calculer ses coûts, formaliser l'activité, tenir une comptabilité simple, puis grandir pas à pas."),
+    ("Comment réviser efficacement", "Espacer les sessions, se tester plutôt que relire, expliquer à voix haute, faire des fiches courtes, dormir assez et éviter le bachotage de dernière minute."),
+    ("Comment gérer son stress", "Respirer lentement, découper le problème, bouger, limiter la caféine, parler à quelqu'un, et accepter ce qu'on ne peut pas contrôler."),
+    ("Comment mieux dormir", "Se coucher à heures régulières, chambre sombre et fraîche, pas d'écran une heure avant, éviter café et repas lourds le soir."),
+    ("Comment arrêter de fumer", "Fixer une date, retirer les objets liés, trouver du soutien, remplacer par une autre activité, et demander un accompagnement médical si besoin."),
+    ("Comment faire pousser du maïs", "Labourer et préparer un sol meuble, semer au début des pluies à 75 cm environ entre les plants, désherber tôt, apporter de l'engrais au bon stade et récolter quand les épis sont secs."),
+    ("Comment élever des poulets", "Un poulailler propre et ventilé, de l'eau propre à disposition, une alimentation adaptée à l'âge, un programme de vaccination, et une hygiène stricte aux entrées."),
+    ("Comment faire du compost", "Alterner déchets verts (épluchures, herbe) et bruns (feuilles séchées, paille), garder humide, retourner régulièrement ; 2 à 3 mois donnent du terreau."),
+    ("Comment faire du savon artisanal", "Mélanger une solution de soude caustique (avec précaution : gants, lunettes) et une huile, en remuant jusqu'à la trace, puis couler, durcir et laisser sécher plusieurs semaines."),
+    ("Comment faire du pain", "Mélanger farine, eau, sel et levure, pétrir, laisser lever, shapauler des pâtons, lever une seconde fois et cuire à four très chaud (220 °C)."),
+    ("Comment traitement de l'eau à la maison", "Filtrer, faire bouillir une minute, ou utiliser un traitement au chlore ou un filtre adapté ; ne jamais boire une eau de source douteuse."),
+    ("Comment apprendre l'anglais", "Écouter et parler tous les jours, apprendre 10 mots par jour en contexte, regarder des contenus sous-titrés, lire à voix haute, pratiquer avec quelqu'un."),
+    ("Comment se motiver", "Choisir un objectif clair et petit, le découper, démarrer par 5 minutes, mesurer ses progrès, s'entourer de gens qui avancent."),
+]
+
+CORPUS["verite"] = [
+    ("Combien de personnes parlent français dans le monde", "Environ 320 millions de personnes parlent français, dont la majorité sur le continent africain."),
+    ("Quelle est la langue la plus parlée du monde", "L'anglais et le mandarin dominent ; l'anglais est la langue la plus parlée comme langue seconde, le mandarin la plus parlée comme langue maternelle."),
+    ("Combien de langues parle-t-on dans le monde", "Environ 7 000 langues vivantes, dont beaucoup sont menacées."),
+    ("Combien d'êtres humains vivent sur Terre", "Environ 8,2 milliards d'habitants (2025)."),
+    ("Quel est l'âge de la Terre", "Environ 4,54 milliards d'années."),
+    ("Depuis quand l'homme existe-t-il", "Homo sapiens apparaît il y a environ 300 000 ans ; le genre humain, il y a environ 2,8 millions d'années."),
+    ("Combien d'étoiles y a-t-il dans l'univers", "On estime la Voie lactée à 100-400 milliards d'étoiles, et l'univers observable compte des milliards de galaxies."),
+    ("Qu'est-ce qu'un séisme", "Un tremblement de terre dû à la rupture soudaine de roches en profondeur et à la propagation d'ondes sismiques."),
+    ("Comment se forme un ouragan", "Au-dessus d'eaux chaudes (plus de 26 °C), l'air humide s'élève en spirale sous l'effet de la rotation de la Terre, formant une dépression tourbillonnaire."),
+    ("Qu'est-ce que la mousson", "Un régime de vents saisonniers qui apporte de fortes pluies, notamment en Asie du Sud et en Afrique de l'Ouest."),
+]
+
+
+def all_facts():
+    out = []
+    for theme, entries in CORPUS.items():
+        for q, a in entries:
+            out.append((q, a, theme))
+    return out
+
+
+def main():
+    import os
+    from knowledge_base import KnowledgeBase
+
+    db = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "knowledge.db")
+    kb = KnowledgeBase(db)
+    before = kb.count()
+    added = 0
+    for q, a, theme in all_facts():
+        if kb.add_fact(q, a, source="corpus"):
+            added += 1
+    print(f"Corpus : {len(all_facts())} entrées — {added} ajoutées — "
+          f"{before} → {kb.count()} faits en base")
+
+
+if __name__ == "__main__":
+    main()
