@@ -418,6 +418,7 @@ def infos_fraiches(question, max_pages=2):
             if extrait.strip():
                 blocs.append("Source : %s\n%s" % (r["url"], extrait))
         wiki = _wiki_sur(question)
+        print("[frais] wiki : %d caractères" % len(wiki or ""))
         if wiki:
             blocs.insert(0, wiki)
         if not blocs:
@@ -430,7 +431,8 @@ def infos_fraiches(question, max_pages=2):
                 "Tu n'utilises JAMAIS ta mémoire d'entraînement pour un fait qui a "
                 "pu changer depuis, et tu n'inventes ni nom ni date.\n\n%s"
                 % (_aujourd_hui(), "\n---\n".join(blocs)))
-    except Exception:
+    except Exception as e:
+        print("[frais] erreur : %s: %s" % (type(e).__name__, e))
         return ""
 
 
