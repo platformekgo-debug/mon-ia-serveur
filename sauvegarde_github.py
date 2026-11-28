@@ -36,6 +36,10 @@ IMPORTANTS = [
 ]
 
 
+ETAT = {"actif": False, "restaures": 0, "derniere_sauvegarde": "", "erreur": "",
+        "derniere_restauration": ""}
+
+
 def _cfg():
     return {
         "token": os.environ.get("MON_IA_GH_TOKEN", "").strip(),
@@ -94,6 +98,8 @@ def sauvegarder(force=False):
         corps["sha"] = sha
     try:
         _api(cfg, "PUT", corps)
+        ETAT["derniere_sauvegarde"] = time.strftime("%Y-%m-%d %H:%M:%S")
+        ETAT["erreur"] = ""
         print("[sauvegarde] mémoire envoyée sur GitHub (%d Ko)" % (len(contenu) // 1400))
         return True
     except Exception as e:
@@ -101,31 +107,56 @@ def sauvegarder(force=False):
         return False
 
 
+def _compter_faits(blob):
+    """Nombre de faits dans une base sqlite en mémoire."""
+    import sqlite3
+    import tempfile
+    chemin = os.path.join(tempfile.gettempdir(), "mon_ia_compte.db")
+    with open(chemin, "wb") as f:
+        f.write(blob)
+    n = sqlite3.connect(chemin).execute("select count(*) from facts").fetchone()[0]
+    os.remove(chemin)
+    return n
+
+
 def restaurer():
     """Récupère la mémoire depuis GitHub au démarrage. Renvoie le nombre de fichiers."""
     if not actif():
+        ETAT["erreur"] = "variables MON_IA_GH_* absentes"
+        print("[sauvegarde] inactive : variables MON_IA_GH_* absentes")
         return 0
     cfg = _cfg()
     try:
         info = _api(cfg)
     except Exception as e:
+        ETAT["erreur"] = "lecture : %s" % e
         print("[sauvegarde] lecture impossible :", e)
         return 0
     if not info or not info.get("content"):
         return 0
     brut = base64.b64decode(info["content"])
     restaures = 0
+    ETAT["actif"] = True
     with zipfile.ZipFile(io.BytesIO(brut)) as z:
         for nom in z.namelist():
             cible = os.path.join(DONNEES, nom)
-            # on n'écrase pas une base plus riche déjà présente
-            if os.path.exists(cible) and os.path.getsize(cible) > 0 and nom == "knowledge.db":
-                print("[sauvegarde] base locale conservée")
-                continue
+            # on n'écrase une base locale que si elle est vide ou plus pauvre
+            if nom == "knowledge.db" and os.path.exists(cible) and os.path.getsize(cible) > 0:
+                try:
+                    import sqlite3
+                    locale = sqlite3.connect(cible).execute("select count(*) from facts").fetchone()[0]
+                    distante = _compter_faits(z.read(nom))
+                    if locale >= distante:
+                        print("[sauvegarde] base locale conservée (%d faits)" % locale)
+                        continue
+                except Exception:
+                    pass
             os.makedirs(os.path.dirname(cible), exist_ok=True)
             with open(cible, "wb") as f:
                 f.write(z.read(nom))
             restaures += 1
+    ETAT["restaures"] = restaures
+    ETAT["derniere_restauration"] = time.strftime("%Y-%m-%d %H:%M:%S")
     print("[sauvegarde] %d fichier(s) récupérés depuis GitHub" % restaures)
     return restaures
 

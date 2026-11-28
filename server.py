@@ -169,6 +169,11 @@ class Handler(SimpleHTTPRequestHandler):
                 return
             if not self._cookie_ok():
                 return self._ask_code(parsed)
+        if path == "/api/sauvegarde":
+            etat = dict(sauvegarde_github.ETAT)
+            etat["configuree"] = sauvegarde_github.actif()
+            etat["depot"] = os.environ.get("MON_IA_GH_REPO", "")
+            return self._json(etat)
         if path == "/api/ping":
             return self._json({"ok": True, "ts": time.time(),
                                "version": VERSION, "build": BUILD,
