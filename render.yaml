@@ -16,7 +16,7 @@ services:
         value: "1"
       # mémoire de l'IA sauvegardée sur GitHub
       - key: MON_IA_GH_REPO
-        value: platformekgo-debug/mon-ia-serveur
+        value: platformekgo-debug/mon-ia-memoire
       - key: MON_IA_GH_CHEMIN
         value: sauvegarde
       # le jeton GitHub se saisit dans le tableau de bord Render (jamais ici)

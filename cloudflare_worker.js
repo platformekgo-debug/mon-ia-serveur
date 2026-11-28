@@ -8,9 +8,9 @@
 // dans BACKENDS, en premier.
 
 const BACKENDS = [
-  "https://junior-monitoring-fitted-additionally.trycloudflare.com",  // réparé par le gardien
-  // "https://mon-ia-xxxx.onrender.com",  // adresse permanente si un jour tu en as une
-];
+  "https://mon-ia-si5w.onrender.com",                                 // PERMANENT 24h/24
+  "https://junior-monitoring-fitted-additionally.trycloudflare.com",  // secours PC maison
+];;
 
 const PAGE_PANNE = `<!doctype html>
 <html lang="fr"><meta charset="utf-8">

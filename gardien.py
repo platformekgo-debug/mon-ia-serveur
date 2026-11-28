@@ -169,8 +169,21 @@ def deployer(cfg):
         return False
 
 
+def backend_permanent(cfg):
+    """Si le Worker pointe vers un vrai serveur (pas un tunnel), on le préfère."""
+    adresse = adresse_reelle(cfg)
+    if adresse and "trycloudflare.com" not in adresse:
+        journal("backend permanent détecté : %s — je vérifie" % adresse.split("/")[2])
+        return adresse
+    return ""
+
+
 def reparer(cfg):
     journal("réparation en cours…")
+    permanent = backend_permanent(cfg)
+    if permanent and code(permanent + "/api/ping", 90) == 200:
+        journal("le serveur permanent répond : aucune réparation nécessaire")
+        return True
     if not tunnel_vivant():
         journal("tunnel absent : je le relance")
     adresse = lancer_tunnel(cfg["port_local"])
