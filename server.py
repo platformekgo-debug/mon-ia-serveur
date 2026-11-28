@@ -9,6 +9,11 @@ import urllib.parse
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 
 import auto_trainer
+import sauvegarde_github
+
+# sur un hébergement gratuit, le disque est vidé à chaque redémarrage :
+# on récupère la mémoire apprise avant de charger le moteur
+sauvegarde_github.restaurer()
 import deep_research
 import llm_bridge
 import python_sandbox
@@ -51,6 +56,12 @@ if os.environ.get("MON_IA_AUTOTRAIN", "1") == "1":
               f"({autotrain.snapshot()['appris_total']} acquis)")
     except Exception as e:
         print(f"[auto-gratuit] indisponible : {type(e).__name__}: {e}")
+
+# ---------- sauvegarde de la mémoire sur GitHub ----------
+try:
+    sauvegarde_github.demarrer()
+except Exception as e:
+    print(f"[sauvegarde] indisponible : {type(e).__name__}: {e}")
 
 
 class Handler(SimpleHTTPRequestHandler):

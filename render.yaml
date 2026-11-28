@@ -10,3 +10,18 @@ services:
         value: "3.12.6"
       - key: MON_IA_AUTO
         value: "1"
+      - key: MON_IA_AUTOTRAIN
+        value: "1"
+      - key: MON_IA_NOBROWSER
+        value: "1"
+      # mémoire de l'IA sauvegardée sur GitHub
+      - key: MON_IA_GH_REPO
+        value: platformekgo-debug/mon-ia-serveur
+      - key: MON_IA_GH_CHEMIN
+        value: sauvegarde
+      # le jeton GitHub se saisit dans le tableau de bord Render (jamais ici)
+      - key: MON_IA_GH_TOKEN
+        sync: false
+      # ta clé OpenRouter se saisit aussi dans le tableau de bord Render
+      - key: MON_IA_LLM_KEY
+        sync: false

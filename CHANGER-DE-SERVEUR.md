@@ -21,7 +21,18 @@ toutes les 10 minutes). La 1re visite du matin peut donc mettre une minute.
 
 ---
 
-## Étape 1 — Mettre le code sur GitHub (5 min)
+## ✅ Déjà fait pour toi
+
+Le dépôt existe et contient le code :
+
+**https://github.com/platformekgo-debug/mon-ia-serveur** (privé)
+
+Tes deux autres dépôts (`ile-mysterieuse`, `TLE-D`) n'ont pas été touchés.
+Tu peux donc **sauter l'étape 1** et aller directement à Render.
+
+---
+
+## Étape 1 — (facultatif) Mettre le code sur GitHub toi-même
 
 1. Crée un compte sur **github.com** (gratuit).
 2. Bouton vert **New repository** → nom `mon-ia` → **Private** → Create.
@@ -54,11 +65,14 @@ toutes les 10 minutes). La 1re visite du matin peut donc mettre une minute.
 
 | Clé | Valeur |
 |---|---|
-| `MON_IA_LLM_KEY` | ta clé OpenRouter |
+| `MON_IA_LLM_KEY` | ta clé `sk-or-v1-…` |
 | `MON_IA_LLM_PROVIDER` | `openrouter` |
 | `MON_IA_LLM_MODEL` | `deepseek/deepseek-chat` |
 | `MON_IA_AUTOTRAIN` | `1` |
 | `MON_IA_NOBROWSER` | `1` |
+| `MON_IA_GH_TOKEN` | ton jeton GitHub `ghp_…` |
+| `MON_IA_GH_REPO` | `platformekgo-debug/mon-ia-serveur` |
+| `MON_IA_GH_CHEMIN` | `sauvegarde` |
 
 5. **Create Web Service** → attends 2–4 minutes de construction.
 
@@ -139,3 +153,26 @@ Si un jour tu veux zéro réveil et zéro attente : Render Starter, 7 $/mois.
 Sur Render, **le serveur est chez eux, pas chez toi**. Ton PC peut être éteint,
 ton IA répond quand même, et le tunnel disparaît de l'équation → **plus jamais
 de 530.**
+
+
+---
+
+## La mémoire survit aux redémarrages
+
+Sur le gratuit, le disque est effacé à chaque redémarrage : sans rien, l'IA
+oublierait ses 536 faits. Le module `sauvegarde_github.py` règle ça :
+
+| Moment | Action |
+|---|---|
+| démarrage | récupère la mémoire depuis le dépôt (6 fichiers) |
+| toutes les 20 min | renvoie la mémoire mise à jour |
+| après un redémarrage | l'IA retrouve tout ce qu'elle a appris |
+
+**Testé pour de vrai** : dossier vidé, `restaurer()` → 536 faits récupérés,
+y compris les dernières leçons (« Où se trouve la ville de Lomé »).
+
+Le fichier envoyé s'appelle `sauvegarde/mon-ia-data.zip` (196 Ko).
+Il contient `knowledge.db`, `intents.json`, `learned.json`, `memory.json`,
+`corpus_auto.txt`, `autotrain.json`. **Aucune clé** n'y figure.
+
+> Le dépôt est **privé** : personne d'autre ne voit ta base de connaissances.
