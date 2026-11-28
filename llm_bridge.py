@@ -295,6 +295,112 @@ _ACTU = __import__("re").compile(
     r"sorti|sortie|version|2025|2026|2027)\b", __import__("re").I)
 
 
+_WIKI_CACHE = {}
+_WIKI_DERNIER = [0.0]
+_WIKI_PAUSE = [0.0]
+
+
+def _lire_wiki(url, essais=3):
+    """Lecture Wikipédia avec cache, ralentisseur et respect du 429."""
+    import json as _json
+    import time as _t
+    import urllib.error as _ue
+    import urllib.request as _ur
+    if url in _WIKI_CACHE:
+        return _WIKI_CACHE[url]
+    if _t.time() < _WIKI_PAUSE[0]:
+        raise RuntimeError("Wikipédia en pause")
+    for tentative in range(essais):
+        attente = _WIKI_DERNIER[0] + 0.8 - _t.time()   # 1 requête max toutes les 0,8 s
+        if attente > 0:
+            _t.sleep(attente)
+        try:
+            req = _ur.Request(url, headers={"User-Agent": "MonIA/3.0 (contact: korhogo)"})
+            with _ur.urlopen(req, timeout=12) as f:
+                donnees = _json.load(f)
+            _WIKI_DERNIER[0] = _t.time()
+            if len(_WIKI_CACHE) > 400:
+                _WIKI_CACHE.clear()
+            _WIKI_CACHE[url] = donnees
+            return donnees
+        except _ue.HTTPError as e:
+            _WIKI_DERNIER[0] = _t.time()
+            if e.code == 429:
+                _WIKI_PAUSE[0] = _t.time() + 60      # une minute de calme
+                raise RuntimeError("Wikipédia nous limite (429)")
+            if 400 <= e.code < 500:
+                raise
+        except Exception:
+            _WIKI_DERNIER[0] = _t.time()
+    raise RuntimeError("Wikipédia injoignable")
+
+
+def _wiki_sur(question, max_len=900):
+    """Cherche sur Wikipédia et renvoie la page la PLUS pertinente pour la question."""
+    import json as _json
+    import re as _re
+    import urllib.parse as _up
+    import urllib.request as _ur
+
+    def _lire(url):
+        return _lire_wiki(url)
+
+    vides = {"qui", "est", "quel", "quelle", "le", "la", "les", "du", "de", "des",
+             "en", "au", "aux", "un", "une", "combien", "pourquoi", "comment",
+             "quand", "son", "sa", "ses", "ce", "cette", "actuel", "actuelle",
+             "2025", "2026", "2027", "quoi", "dans", "pour", "avec", "sur"}
+    mots_q = [m for m in _re.findall(r"[\wàâäéèêëîïôöùûüç'-]{3,}", (question or "").lower())
+              if m not in vides]
+    if not mots_q:
+        return ""
+    sujet = " ".join(mots_q)[:80]
+
+    titres = []
+    for langue in ("en", "fr"):        # l'anglais est souvent mieux à jour
+        try:
+            res = _lire("https://%s.wikipedia.org/w/api.php?action=query"
+                        "&list=search&format=json&srlimit=3&srsearch=%s"
+                        % (langue, _up.quote(sujet)))
+            for x in res.get("query", {}).get("search") or []:
+                titres.append((langue, x["title"]))
+        except Exception:
+            continue
+    titres.insert(0, ("fr", sujet.replace(" ", "_")))
+
+    # on garde les 3 meilleures pages : c'est le modèle qui tranchera
+    candidats = []
+    for langue, titre in titres[:7]:
+        try:
+            d = _lire("https://%s.wikipedia.org/api/rest_v1/page/summary/%s"
+                      % (langue, _up.quote(titre.replace(" ", "_"))))
+        except Exception:
+            continue
+        extrait = (d.get("extract") or "").strip()
+        if not extrait:
+            continue
+        cible = ((d.get("title") or "") + " " + extrait).lower()
+        note = sum(1.0 if m in (d.get("title") or "").lower() else 0.4
+                   for m in mots_q if m in cible) / max(1, len(mots_q))
+        # une page qui parle au présent (« current », « actuel », « depuis »)
+        # vaut mieux qu'une page d'histoire
+        if any(k in extrait.lower() for k in ("current", "actuel", "depuis", "as of")):
+            note += 0.7
+        candidats.append((note, d.get("title", titre), extrait))
+
+    if not candidats:
+        return ""
+    candidats.sort(key=lambda x: -x[0])
+    vus, blocs = set(), []
+    for note, titre, extrait in candidats:
+        if titre in vus:
+            continue
+        vus.add(titre)
+        blocs.append("Wikipédia — %s : %s" % (titre, extrait[:max_len]))
+        if len(blocs) >= 3:
+            break
+    return "\n".join(blocs)
+
+
 def infos_fraiches(question, max_pages=2):
     """Cherche sur le web et lit les meilleures pages pour une question d'actualité."""
     try:
@@ -311,10 +417,18 @@ def infos_fraiches(question, max_pages=2):
             extrait = (texte or r.get("snippet") or "")[:1200]
             if extrait.strip():
                 blocs.append("Source : %s\n%s" % (r["url"], extrait))
+        wiki = _wiki_sur(question)
+        if wiki:
+            blocs.insert(0, wiki)
         if not blocs:
             return ""
         return ("INFORMATIONS FRAÎCHES, lues à l'instant sur le web (%s). "
-                "Elles passent avant ta mémoire d'entraînement :\n\n%s"
+                "RÈGLE ABSOLUE : pour toute question d'actualité, de personne en "
+                "poste, de prix ou de date, tu réponds UNIQUEMENT à partir de ces "
+                "informations. Si elles ne contiennent pas la réponse, tu réponds : "
+                "« Je n'ai pas trouvé d'information fiable et à jour sur ce point. » "
+                "Tu n'utilises JAMAIS ta mémoire d'entraînement pour un fait qui a "
+                "pu changer depuis, et tu n'inventes ni nom ni date.\n\n%s"
                 % (_aujourd_hui(), "\n---\n".join(blocs)))
     except Exception:
         return ""

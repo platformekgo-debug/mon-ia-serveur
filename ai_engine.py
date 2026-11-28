@@ -1501,6 +1501,22 @@ class ChatAI:
             return True   # mémoire et apprentissage : c'est le socle local
         return False
 
+    @staticmethod
+    def _pertinent(question, reponse):
+        """La réponse parle-t-elle vraiment du sujet de la question ?"""
+        import re as _re
+        vides = {"qui", "est", "quel", "quelle", "le", "la", "les", "du", "de", "des",
+                 "en", "au", "aux", "un", "une", "combien", "pourquoi", "comment",
+                 "quand", "son", "sa", "ses", "ce", "cette", "quoi", "dans", "pour",
+                 "avec", "sur", "que", "qu", "d", "l", "s", "et", "ou", "a"}
+        mots = [m for m in _re.findall(r"[\wàâäéèêëîïôöùûüç'-]{4,}",
+                                       (question or "").lower()) if m not in vides]
+        if not mots:
+            return True
+        cible = (reponse or "").lower()
+        trouves = sum(1 for m in mots if m[:6] in cible)
+        return trouves >= max(1, len(mots) // 3)
+
     def _llm_answer(self, message):
         """Réponse du grand modèle, enrichie du contexte de l'IA locale."""
         try:
@@ -1537,6 +1553,22 @@ class ChatAI:
             self.memory["llm_panne"] = self.memory.get("llm_panne", 0) + 1
             self._save_memory()
             fallback = self._respond_inner(message)
+            # une réponse hors sujet est pire qu'un aveu : on la remplace
+            if (isinstance(fallback, dict) and fallback.get("reply")
+                    and not self._pertinent(message, fallback.get("reply"))):
+                fallback = {
+                    "reply": ("Je n'ai pas de source fiable et à jour pour répondre à "
+                              "cette question pour le moment.\n\n"
+                              "Raison technique : les modèles sont temporairement "
+                              "indisponibles (quota gratuit épuisé, %s).\n\n"
+                              "Ce que je peux faire tout de suite :\n"
+                              "• reformulez autrement, je tenterai une autre voie ;\n"
+                              "• les calculs, la mémoire locale et la recherche web "
+                              "continuent de fonctionner, eux."
+                              % (res.get("error") or "service saturé")),
+                    "intent": "indisponible", "confidence": 0.1,
+                    "source": "aucune source fiable",
+                }
             if isinstance(fallback, dict) and fallback.get("reply"):
                 note = ""
                 if self.memory["llm_panne"] in (1, 5, 20):
